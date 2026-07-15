@@ -20,11 +20,11 @@ export default function ContactUs() {
     }
   return (
     <>
-        <div className=' h-full flex flex-col  mt-20 z-0 justify-center '>
+        <div className='contact-page flex flex-col z-0 justify-center'>
       
        <div className='mt-10'></div>
 
-        <div class="p-4 w-1/2 h-full rounded-2xl shadow-[0_0_30px_aqua] z-0   m-auto   mt-10 flex justify-center items-center ">
+        <div className="contact-card p-4 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex justify-center items-center">
         
         <form ref={form } class="w-full max-w-lg " onSubmit={onSubmit}>
   <div class="flex flex-wrap -mx-3 mb-6">

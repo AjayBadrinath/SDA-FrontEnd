@@ -29,13 +29,13 @@ const currentYear = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="relative w-full">
-      <div className="mx-auto w-full max-w-7xl px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 justify-between gap-4 md:grid-cols-2">
-          <Typography variant="h5" className="mb-6 text-3xl">
+          <Typography variant="h5" className="mb-6 break-words text-2xl sm:text-3xl">
             Smart Drives Automation
           </Typography>
           
-          <div className="grid grid-cols-3 justify-between gap-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
             {LINKS.map(({ title, items }) => (
               <ul key={title}>
                 <Typography

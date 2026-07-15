@@ -1,0 +1,32 @@
+[
+  {
+    "id": "welcome-to-sda-blog",
+    "slug": "welcome-to-sda-insights",
+    "title": "Welcome to SDA Insights",
+    "category": "Company News",
+    "excerpt": "Updates, practical guidance and industry perspectives from Smart Drives Automation.",
+    "content": "# Welcome to SDA Insights\n\nThis is where Smart Drives Automation shares practical updates on **industrial automation**, low-voltage switchgear, enclosures and control solutions.\n\nOur team will publish product guidance, application ideas and company news to help customers make confident technical decisions.",
+    "status": "published",
+    "publishedAt": "2026-07-15T00:00:00.000Z"
+  },
+  {
+    "id": "1784117890151",
+    "slug": "test-blog",
+    "title": "Test Blog",
+    "category": "testing",
+    "excerpt": "Herw is a test of the blog",
+    "content": "<b>Helo</b>\nTest messsage",
+    "status": "published",
+    "publishedAt": "2026-07-15T12:18:10.151Z"
+  },
+  {
+    "id": "1784118141583",
+    "slug": "electrical-enclosures",
+    "title": "Electrical Enclosures",
+    "category": "Nvent",
+    "excerpt": "Side Panels For Floor Standing Enclosures, SPM-NC",
+    "content": "Features\n\nDescription: Easy one man assembly. Sealed by an extruded, one piece polyurethane gasket and mounted with 8 screws and new patented retainers. Can be replaced by the side door DNS.\nProtection: IP 55\nPack quantity: 2 panels with mounting accessories.\nMaterial: 1.5 mm steel plate.\nFinish: RAL 7035 structured powder coating.\nCan be replaced by the side door DNS\nIP 55 | TYPE 12, 13 in combination with MCS\n IP66 | TYPE 4, 12, 13 in combination with MCS-HP\nTwo panels with mounting accessories",
+    "status": "published",
+    "publishedAt": "2026-07-15T12:22:21.583Z"
+  }
+]

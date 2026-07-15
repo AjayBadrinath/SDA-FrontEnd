@@ -8,11 +8,7 @@ import siemens from './assets/siemens.png';
 import rockwell from './assets/rockwell.png'
 export default function AutomationMarquee() {
   return (
-    <motion.div class=" m-auto z-100   top-20 text-xl sm:text-3xl text-white text-center font-extrabold "
-    initial={{ y: 400 }} 
-  animate={{ y: 30 }}
-  transition={{ duration: 2 }}
-    >
+    <div className="brand-marquee text-white text-center font-extrabold">
    <h2 className='mt-5 text-align: center'>Integrators For Major Brands </h2>
    
    <Marquee >
@@ -38,6 +34,6 @@ export default function AutomationMarquee() {
    /></a>
    </Marquee>
 
-</motion.div>
+</div>
   )
 }

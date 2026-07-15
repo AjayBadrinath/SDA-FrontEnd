@@ -100,7 +100,7 @@ const ChatBot = () => {
       {!isOpen && (
         <IconButton
           color="red"
-          sx={{ position: "fixed", bottom: 20, right: 20 ,zIndex: 1500}}
+          sx={{ position: "fixed", bottom: { xs: 12, sm: 20 }, right: { xs: 12, sm: 20 }, zIndex: 1500 }}
           onClick={() => setIsOpen(true)}
         >
           <FaCommentDots size={30} />
@@ -108,7 +108,21 @@ const ChatBot = () => {
       )}
       {isOpen && (
         
-        <Container maxWidth="sm" sx={{ position: "fixed", bottom: 20, right: 20, width: "300px", height: "400px", boxShadow: 3, borderRadius: 2, overflow: "hidden" }}>
+        <Container
+          maxWidth="sm"
+          sx={{
+            position: "fixed",
+            bottom: { xs: 12, sm: 20 },
+            right: { xs: 12, sm: 20 },
+            width: { xs: "calc(100vw - 24px)", sm: "360px" },
+            height: { xs: "min(70svh, 440px)", sm: "400px" },
+            p: 0,
+            boxShadow: 3,
+            borderRadius: 2,
+            overflow: "hidden",
+            zIndex: 1500,
+          }}
+        >
           <Box
             sx={{
               height: "100%",
@@ -124,7 +138,7 @@ const ChatBot = () => {
               sx={{
                 flex: 1,
                 overflowY: "auto",
-                p: 2,
+                p: { xs: 1.5, sm: 2 },
               }}
             >
               {messages.map((message) => (
@@ -148,7 +162,7 @@ const ChatBot = () => {
             <Box
               component="form"
               sx={{
-                p: 2,
+                p: { xs: 1, sm: 2 },
                 backgroundColor: "success.main",
                 borderTop: 1,
                 borderColor: "divider",

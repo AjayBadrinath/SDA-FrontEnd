@@ -1,6 +1,6 @@
 
 import Home from './Home'
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import VFD from './VFD'
 import AutoCntl from './AutoCntl'
 import Panel from './Panel'
@@ -12,6 +12,9 @@ import LVPanel from './LVPanel';
 import ContactUs from './ContactUs';
 import Submitted from './Submitted';
 import ChatBot from './ChatBot';
+import Blogs from './Blogs';
+import BlogPost from './BlogPost';
+import BlogAdmin from './BlogAdmin';
 
 function App() {
 
@@ -54,6 +57,9 @@ function App() {
         <Route path="submitted" element={<Submitted />}>
           
         </Route>
+        <Route path="blogs" element={<Blogs />} />
+        <Route path="blogs/:slug" element={<BlogPost />} />
+        <Route path="blog-admin" element={<BlogAdmin />} />
       </Routes>
       </Router>
   )

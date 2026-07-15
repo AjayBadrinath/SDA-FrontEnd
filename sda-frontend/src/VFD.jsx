@@ -1,41 +1,29 @@
-import React from 'react'
-import CarouselImg from './CarouselImg';
-import VFDMarquee from './VFDMarquee';
+import ProductCatalog from './ProductCatalog';
 import siemenlvs from './assets/lvs/siemenlvs.jpg';
 import lvs from './assets/lvs/lvschneider.jpg'
 import abblvs from './assets/lvs/abblvs.jpg'
+import se from './assets/se.png';
+import siemens from './assets/siemens.png';
+import abb from './assets/abb.png';
 import { Footer } from './Footer';
 
 
  function VFD() {
-  const img=[{img:siemenlvs,
-    h3text:"LV SwitchGear And Control",
-    ptext:"Key Focus in Switchgears ."
-},{img:lvs,
-  h3text:"LV SwitchGear And Control",
-  ptext:"Key Focus in Switchgears ."
-},{img:abblvs,
-  h3text:"LV SwitchGear And Control",
-  ptext:"Key Focus in Switchgears ."
-}]
+  const products = [
+    { image: siemenlvs, name: 'LV Switchgear & Control', description: 'Reliable protection, control and distribution solutions for industrial applications.' },
+    { image: lvs, name: 'Schneider Electric Switchgear', description: 'Low-voltage switching and protection products for efficient operations.' },
+    { image: abblvs, name: 'ABB Switchgear', description: 'Dependable low-voltage components designed for modern electrical systems.' },
+  ];
+  const brands = [
+    { logo: se, name: 'Schneider Electric', detail: 'Authorised dealer for LV switchgear solutions' },
+    { logo: siemens, name: 'Siemens', detail: 'Industrial low-voltage product support' },
+    { logo: abb, name: 'ABB', detail: 'Low-voltage switchgear and control solutions' },
+  ];
   return (
     <>
-        <div className=' h-screen flex flex-col  mt-40 z-0 justify-center '>
-      
-       <div className='mt-10'></div>
-
-        <div class="p-4 w-1/2 h-1/2 shadow-[0_0_30px_aqua] z-0   m-auto   mt-10 flex items-center ">
-        <CarouselImg img={img} h={650} x={250}/>
-        
-
-</div>
-<VFDMarquee/>
-
-<hr></hr>
-<Footer/>
- </div>
- 
-</>
+      <ProductCatalog title="LV Switchgear" description="Explore our low-voltage protection, switching and control product range." products={products} brands={brands} />
+      <Footer />
+    </>
   )
 }
 export default VFD;

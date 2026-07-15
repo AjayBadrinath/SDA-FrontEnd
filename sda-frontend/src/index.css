@@ -10,20 +10,11 @@ body{
 
 */
 body {
-  background: linear-gradient(-45deg, #eb5018, #f21067, #c3d523);
-	background-size: 400% 400%;
-	animation: gradient 30s ease-in infinite;
-	height: 200vh;
-}
-
-@keyframes gradient {
-	0% {
-		background-position: 0% 50%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-	100% {
-		background-position: 0% 50%;
-	}
+  min-height: 100vh;
+  color: #e8f0f7;
+  background:
+    radial-gradient(circle at 12% 0%, rgb(20 100 145 / 0.28), transparent 35rem),
+    radial-gradient(circle at 88% 16%, rgb(13 148 136 / 0.16), transparent 30rem),
+    linear-gradient(145deg, #061525 0%, #0a243b 52%, #071b2c 100%);
+  background-attachment: fixed;
 }

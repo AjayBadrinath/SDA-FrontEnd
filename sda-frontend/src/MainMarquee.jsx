@@ -5,11 +5,7 @@ import BB  from './assets/bb.png';
 import { motion } from "framer-motion";
 export default function MainMarquee() {
   return (
-    <motion.div class=" m-auto z-100   top-20 text-xl sm:text-3xl text-white text-center font-extrabold "
-    initial={{ y: 400 }} 
-  animate={{ y: 30 }}
-  transition={{ duration: 2 }}
-    >
+    <div className="brand-marquee text-white text-center font-extrabold">
    <h2 className='mt-5 text-align: center'>Authorised channel Partners For </h2>
    
    <Marquee>
@@ -21,6 +17,6 @@ export default function MainMarquee() {
    
    </Marquee>
 
-</motion.div>
+</div>
   )
 }

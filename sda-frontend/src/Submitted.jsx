@@ -7,7 +7,7 @@ function Submitted(){
     <>
         <div className=' h-1/2 flex flex-col  mt-20 z-0 justify-center items-center '>
       
-       <div className='mt-10 h-1/2 w-1/2 justify-center items-center'>
+       <div className='mt-10 w-full max-w-md px-4 justify-center items-center'>
 
         
         <Lottie animationData={submitted}  loop={true}/>

@@ -1,40 +1,31 @@
-import CarouselImg from './CarouselImg';
+import ProductCatalog from './ProductCatalog';
 import siemenad from './assets/aandd/siemensad.jpg';
 import schad from './assets/aandd/schad.jpg';
 import rockwellad from './assets/aandd/rockwellad.jpg'
 import abbad from './assets/aandd/abbad.jpg'
 import { Footer } from './Footer';
-import AutomationMarquee from './AutomationMarquee';
+import se from './assets/se.png';
+import rockwell from './assets/rockwell.png';
+import siemens from './assets/siemens.png';
+import abb from './assets/abb.png';
  function AutoCntl() {
-  const img=[{img:siemenad,
-    h3text:"Automation And Control",
-    ptext:"Key Focus in Industrial Automation ."
-},{img:schad,
-    h3text:"Automation And Control",
-    ptext:"Key Focus in Industrial Automation ."
-},{img:rockwellad,
-    h3text:"Automation And Control",
-    ptext:"Key Focus in Industrial Automation ."
-},{img:abbad,
-    h3text:"Automation And Control",
-    ptext:"Key Focus in Industrial Automation ."
-  }]
+  const products = [
+    { image: siemenad, name: 'Siemens Automation', description: 'Integrated automation products for precise and connected operations.' },
+    { image: schad, name: 'Schneider Automation', description: 'Control and automation technology for efficient industrial systems.' },
+    { image: rockwellad, name: 'Rockwell Automation', description: 'Smart manufacturing and industrial control components.' },
+    { image: abbad, name: 'ABB Automation', description: 'Automation and control products for high-performance applications.' },
+  ];
+  const brands = [
+    { logo: se, name: 'Schneider Electric', detail: 'Automation and control solutions' },
+    { logo: rockwell, name: 'Rockwell Automation', detail: 'Industrial automation product support' },
+    { logo: siemens, name: 'Siemens', detail: 'Factory automation and control solutions' },
+    { logo: abb, name: 'ABB', detail: 'Industrial automation solutions' },
+  ];
   return (
-    <div className=' h-screen flex flex-col  mt-40 z-100 justify-center '>
-      
-       <div className='mt-10'></div>
-
-        <div class="p-4 w-1/2 h-1/2 shadow-[0_0_30px_aqua] z-100   m-auto   mt-10 flex items-center ">
-        <CarouselImg img={img} h={650} x={250}/>
-        
-
-</div>
-<AutomationMarquee/>
-
-<hr></hr>
-<Footer/>
- </div>
-
+    <>
+      <ProductCatalog title="Automation & Control" description="Integrated industrial automation products for reliable, connected operations." products={products} brands={brands} />
+      <Footer />
+    </>
   )
 }
 export default AutoCntl;
