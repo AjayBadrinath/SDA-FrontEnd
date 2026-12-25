@@ -44,12 +44,6 @@ export function Footer() {
               solutions since 2018.
             </p>
             <p className="footer-contact-line">
-              Email:{' '}
-              <a href="mailto:badri@sdrives.in" className="underline">
-                badri@sdrives.in
-              </a>
-            </p>
-            <p className="footer-contact-line">
               Location: Chennai, Tamil Nadu ·{' '}
               <a
                 href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"
