@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Home from './Home';
 import NavBar from './NavBar';
 
@@ -72,6 +73,7 @@ function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </Suspense>
+      <Analytics />
     </Router>
   );
 }

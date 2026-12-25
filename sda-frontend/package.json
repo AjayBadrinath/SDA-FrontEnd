@@ -23,6 +23,7 @@
     "@portabletext/react": "^3.2.4",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
+    "@vercel/analytics": "^2.0.1",
     "bootstrap": "^5.3.2",
     "flowbite-react": "^0.7.0",
     "framer-motion": "^10.16.12",
