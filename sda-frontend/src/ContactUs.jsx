@@ -174,7 +174,7 @@ export default function ContactUs() {
             <div>
               <p className="catalog-eyebrow">OUR LOCATION</p>
               <h2>Visit Smart Drives Automation</h2>
-              <p>Chennai, Tamil Nadu, India</p>
+              <p>Plot No. 1266, 66th Street, Near New Water Tank, Korattur, Chennai - 600 080</p>
             </div>
             <a
               href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"

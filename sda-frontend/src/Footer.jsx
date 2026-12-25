@@ -48,7 +48,8 @@ export function Footer() {
                 solutions since 2018.
               </p>
               <p className="footer-contact-line">
-                Location: Chennai, Tamil Nadu ·{' '}
+                Plot No. 1266, 66th Street, Near New Water Tank, Korattur, Chennai - 600 080
+                <br />
                 <a
                   href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"
                   target="_blank"
