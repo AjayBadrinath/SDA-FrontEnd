@@ -24,7 +24,6 @@
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "bootstrap": "^5.3.2",
-    "emailjs-com": "^3.2.0",
     "flowbite-react": "^0.7.0",
     "framer-motion": "^10.16.12",
     "lottie-react": "^2.4.0",

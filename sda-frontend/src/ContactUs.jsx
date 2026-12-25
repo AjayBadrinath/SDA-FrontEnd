@@ -1,13 +1,15 @@
 import { Footer } from './Footer';
-import { useState, useRef, useEffect } from 'react';
-import emailjs from 'emailjs-com';
+import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 export default function ContactUs() {
   const succesfulSubmit = useNavigate();
   const [searchParams] = useSearchParams();
   const requestedProduct = searchParams.get('product') || '';
-  const form = useRef();
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [message, setMessage] = useState(() =>
@@ -24,20 +26,54 @@ export default function ContactUs() {
     }
   }, [requestedProduct]);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
-    setSending(true);
-    emailjs.sendForm('service_s1dcjcf', 'template_p90es18', form.current, 'JenjWX8WP8BxxQWOB').then(
-      () => {
-        setSending(false);
-        succesfulSubmit('/submitted');
-      },
-      () => {
-        setSending(false);
-        setSubmitError('Unable to send your enquiry right now. Please try again.');
+
+    if (!accessKey) {
+      setSubmitError('Contact form is not configured yet. Please add VITE_WEB3FORMS_ACCESS_KEY in Vercel.');
+      return;
+    }
+
+    const formData = new FormData(e.currentTarget);
+    const firstName = String(formData.get('first_name') || '').trim();
+    const lastName = String(formData.get('last_name') || '').trim();
+
+    const payload = {
+      access_key: accessKey,
+      subject: requestedProduct
+        ? `Quote Request: ${requestedProduct} — Smart Drives Automation`
+        : 'New Enquiry — Smart Drives Automation',
+      from_name: 'Smart Drives Automation Website',
+      name: `${firstName} ${lastName}`.trim(),
+      organization: String(formData.get('organization') || '').trim(),
+      phone: String(formData.get('phone') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      ...(requestedProduct ? { product: requestedProduct } : {}),
+      message: message.trim(),
+      botcheck: Boolean(formData.get('botcheck')),
+    };
+
+    try {
+      setSending(true);
+      const response = await fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send your enquiry right now. Please try again.');
       }
-    );
+      succesfulSubmit('/submitted');
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send your enquiry right now. Please try again.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -46,7 +82,8 @@ export default function ContactUs() {
         <div className='mt-10'></div>
 
         <div className="contact-card p-4 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex justify-center items-center">
-          <form ref={form} className="w-full max-w-lg" onSubmit={onSubmit}>
+          <form className="w-full max-w-lg" onSubmit={onSubmit}>
+            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
             {requestedProduct && (
               <div className="mb-6 rounded-lg border border-teal-400/40 bg-teal-950/60 px-4 py-3 text-sm text-teal-100">
                 Requesting quote for: <strong>{requestedProduct}</strong>
@@ -57,13 +94,13 @@ export default function ContactUs() {
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="grid-first-name">
                   First Name
                 </label>
-                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name='Fn' id="grid-first-name" type="text" placeholder="Jane" required />
+                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="first_name" id="grid-first-name" type="text" placeholder="Jane" required />
               </div>
               <div className="w-full md:w-1/2 px-3">
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="grid-last-name">
                   Last Name
                 </label>
-                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name='ln' id="grid-last-name" type="text" placeholder="Doe" />
+                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="last_name" id="grid-last-name" type="text" placeholder="Doe" />
               </div>
             </div>
             <div className="flex flex-wrap -mx-3 mb-6">
@@ -71,7 +108,7 @@ export default function ContactUs() {
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="org">
                   Organization
                 </label>
-                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="og" id="org" type="text" />
+                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="organization" id="org" type="text" />
                 <p className="text-gray-600 text-xs italic">Your Company Name</p>
               </div>
             </div>
@@ -80,7 +117,7 @@ export default function ContactUs() {
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="phone">
                   Phone Number
                 </label>
-                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="ph" id="phone" type="tel" />
+                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="phone" id="phone" type="tel" />
                 <p className="text-gray-600 text-xs italic">Your Company Phone Number</p>
               </div>
             </div>
@@ -89,7 +126,7 @@ export default function ContactUs() {
                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="email">
                   E-mail
                 </label>
-                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="em" id="email" type="email" required />
+                <input className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="email" id="email" type="email" required />
                 <p className="text-gray-600 text-xs italic">Format org/name@domain.com</p>
               </div>
             </div>
@@ -100,7 +137,7 @@ export default function ContactUs() {
                 </label>
                 <textarea
                   className="no-resize appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500 h-48 resize-none"
-                  name='mg'
+                  name="message"
                   id="message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
