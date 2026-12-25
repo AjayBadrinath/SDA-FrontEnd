@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getCliClient } from 'sanity/cli';
+import sanityCli from 'sanity/cli';
+
+const { getCliClient } = sanityCli;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const assetsDir = path.resolve(__dirname, '../sda-frontend/src/assets');
