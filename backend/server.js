@@ -136,7 +136,7 @@ if (geminiKey) {
   ].join(' ');
 
   const model = new GoogleGenerativeAI(geminiKey).getGenerativeModel({
-    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     systemInstruction: sdaSystemInstruction,
   });
   app.post('/api/chat', async (req, res) => {
