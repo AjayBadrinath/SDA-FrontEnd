@@ -1,5 +1,6 @@
 import { Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
+import { FaLinkedin } from 'react-icons/fa';
 import NewsletterBanner from './NewsletterBanner';
 
 const LINKS = [
@@ -36,67 +37,79 @@ export function Footer() {
     <>
       <NewsletterBanner />
       <footer className="relative w-full">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
-        <div className="grid grid-cols-1 justify-between gap-8 md:grid-cols-2">
-          <div>
-            <Typography variant="h5" className="mb-3 break-words text-2xl sm:text-3xl">
-              Smart Drives Automation
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 justify-between gap-8 md:grid-cols-2">
+            <div>
+              <Typography variant="h5" className="mb-3 break-words text-2xl sm:text-3xl">
+                Smart Drives Automation
+              </Typography>
+              <p className="footer-tagline">
+                Industrial automation, LV switchgear, nVent HOFFMAN enclosures, and custom Control, Drive &amp; LV panel
+                solutions since 2018.
+              </p>
+              <p className="footer-contact-line">
+                Location: Chennai, Tamil Nadu ·{' '}
+                <a
+                  href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  View on Google Maps ↗
+                </a>
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
+              {LINKS.map(({ title, items }) => (
+                <ul key={title}>
+                  <Typography
+                    variant="small"
+                    color="blue-gray"
+                    className="mb-3 font-medium uppercase tracking-wider opacity-60"
+                  >
+                    {title}
+                  </Typography>
+                  {items.map(({ name, url }) => (
+                    <li key={name}>
+                      <Typography
+                        as="span"
+                        color="gray"
+                        className="block py-1.5 font-normal transition-colors hover:text-blue-gray-900"
+                      >
+                        <Link to={url}>{name}</Link>
+                      </Typography>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <div className="mt-10 flex w-full flex-col items-center justify-center border-t border-sky-200/15 py-4 md:flex-row md:justify-between">
+            <Typography
+              variant="small"
+              className="mb-2 text-center font-normal text-blue-gray-900 md:mb-0"
+            >
+              &copy; {currentYear} <Link to="/">Smart Drives Automation</Link>. All Rights Reserved.
             </Typography>
-            <p className="footer-tagline">
-              Industrial automation, LV switchgear, nVent HOFFMAN enclosures, and custom Control, Drive &amp; LV panel
-              solutions since 2018.
-            </p>
-            <p className="footer-contact-line">
-              Location: Chennai, Tamil Nadu ·{' '}
+            <div className="flex items-center gap-5">
               <a
-                href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"
+                href="https://www.linkedin.com/company/smart-drives-automation/home/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline"
+                aria-label="Smart Drives Automation on LinkedIn"
+                className="inline-flex items-center gap-1.5 text-sm font-medium opacity-85 transition-opacity hover:opacity-100"
               >
-                View on Google Maps ↗
+                <FaLinkedin size={20} />
+                <span>LinkedIn</span>
               </a>
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
-            {LINKS.map(({ title, items }) => (
-              <ul key={title}>
-                <Typography
-                  variant="small"
-                  color="blue-gray"
-                  className="mb-3 font-medium uppercase tracking-wider opacity-60"
-                >
-                  {title}
-                </Typography>
-                {items.map(({ name, url }) => (
-                  <li key={name}>
-                    <Typography
-                      as="span"
-                      color="gray"
-                      className="block py-1.5 font-normal transition-colors hover:text-blue-gray-900"
-                    >
-                      <Link to={url}>{name}</Link>
-                    </Typography>
-                  </li>
-                ))}
-              </ul>
-            ))}
+              <Link to="/contact-us" className="text-sm font-semibold text-teal-400 hover:underline">
+                Request a Quote →
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="mt-10 flex w-full flex-col items-center justify-center border-t border-sky-200/15 py-4 md:flex-row md:justify-between">
-          <Typography
-            variant="small"
-            className="mb-2 text-center font-normal text-blue-gray-900 md:mb-0"
-          >
-            &copy; {currentYear} <Link to="/">Smart Drives Automation</Link>. All Rights Reserved.
-          </Typography>
-          <Link to="/contact-us" className="text-sm font-semibold text-teal-400 hover:underline">
-            Request a Quote →
-          </Link>
-        </div>
-      </div>
-    </footer>
+      </footer>
     </>
   );
 }
