@@ -23,7 +23,7 @@ import abb from './assets/abb.png';
   ];
   return (
     <>
-      <ProductCatalog title="Automation & Control" description="Integrated industrial automation products for reliable, connected operations." products={products} brands={brands} />
+      <ProductCatalog category="automationcontrol" title="Automation & Control" description="Integrated industrial automation products for reliable, connected operations." products={products} brands={brands} />
       <Footer />
     </>
   )

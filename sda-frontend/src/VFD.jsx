@@ -21,7 +21,7 @@ import { Footer } from './Footer';
   ];
   return (
     <>
-      <ProductCatalog title="LV Switchgear" description="Explore our low-voltage protection, switching and control product range." products={products} brands={brands} />
+      <ProductCatalog category="lvswitchgear" title="LV Switchgear" description="Explore our low-voltage protection, switching and control product range." products={products} brands={brands} />
       <Footer />
     </>
   )

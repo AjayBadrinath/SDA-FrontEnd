@@ -1,0 +1,68 @@
+import { createClient } from '@sanity/client';
+import imageUrlBuilder from '@sanity/image-url';
+
+export const SANITY_PROJECT_ID = import.meta.env.VITE_SANITY_PROJECT_ID || 'lyp82evs';
+export const SANITY_DATASET = import.meta.env.VITE_SANITY_DATASET || 'production';
+
+export const sanityClient = createClient({
+  projectId: SANITY_PROJECT_ID,
+  dataset: SANITY_DATASET,
+  apiVersion: '2024-07-01',
+  useCdn: false,
+});
+
+const builder = imageUrlBuilder(sanityClient);
+
+export function urlFor(source) {
+  return builder.image(source);
+}
+
+export async function fetchBlogPosts() {
+  return sanityClient.fetch(
+    `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
+      _id,
+      title,
+      "slug": slug.current,
+      category,
+      excerpt,
+      publishedAt,
+      mainImage
+    }`
+  );
+}
+
+export async function fetchBlogPost(slug) {
+  return sanityClient.fetch(
+    `*[_type == "post" && slug.current == $slug][0] {
+      _id,
+      title,
+      "slug": slug.current,
+      category,
+      excerpt,
+      publishedAt,
+      mainImage,
+      body
+    }`,
+    { slug }
+  );
+}
+
+export async function fetchCatalogByCategory(category) {
+  return sanityClient.fetch(
+    `{
+      "products": *[_type == "product" && category == $category] | order(order asc, _createdAt asc) {
+        _id,
+        name,
+        description,
+        image
+      },
+      "brands": *[_type == "brand" && $category in categories] | order(order asc, _createdAt asc) {
+        _id,
+        name,
+        detail,
+        logo
+      }
+    }`,
+    { category }
+  );
+}

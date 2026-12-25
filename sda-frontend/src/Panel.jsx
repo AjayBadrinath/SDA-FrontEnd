@@ -17,7 +17,7 @@ import nvent from './assets/nvent.png';
   ];
   return (
     <>
-      <ProductCatalog title="Enclosures" description="Industrial enclosure systems built to protect your equipment and operations." products={products} brands={brands} />
+      <ProductCatalog category="enclosures" title="Enclosures" description="Industrial enclosure systems built to protect your equipment and operations." products={products} brands={brands} />
       <Footer />
     </>
   )
