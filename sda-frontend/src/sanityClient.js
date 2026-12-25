@@ -17,9 +17,10 @@ export function urlFor(source) {
   return builder.image(source);
 }
 
-export async function fetchBlogPosts() {
+export async function fetchBlogPosts(limit) {
+  const slice = typeof limit === 'number' ? `[0...${limit}]` : '';
   return sanityClient.fetch(
-    `*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
+    `*[_type == "post" && defined(slug.current)] | order(publishedAt desc)${slice} {
       _id,
       title,
       "slug": slug.current,
@@ -27,6 +28,16 @@ export async function fetchBlogPosts() {
       excerpt,
       publishedAt,
       mainImage
+    }`
+  );
+}
+
+export async function fetchAllBrands() {
+  return sanityClient.fetch(
+    `*[_type == "brand"] | order(order asc, _createdAt asc) {
+      _id,
+      name,
+      logo
     }`
   );
 }
@@ -54,7 +65,8 @@ export async function fetchCatalogByCategory(category) {
         _id,
         name,
         description,
-        image
+        image,
+        "datasheetUrl": datasheet.asset->url
       },
       "brands": *[_type == "brand" && $category in categories] | order(order asc, _createdAt asc) {
         _id,

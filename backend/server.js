@@ -125,10 +125,25 @@ app.delete('/api/blogs/:slug', requireAdmin, (req, res) => {
 
 const geminiKey = process.env.GEMINI_API_KEY;
 if (geminiKey) {
-  const model = new GoogleGenerativeAI(geminiKey).getGenerativeModel({ model: 'gemini-1.5-flash' });
+  const sdaSystemInstruction = [
+    'You are the helpful sales and technical pre-qualification assistant for Smart Drives Automation (SDA), an industrial automation firm founded in 2018.',
+    'SDA provides sales, integration, and service support for leading industrial automation and electrical brands:',
+    '- Authorised channel partner for nVent HOFFMAN industrial enclosures (wall-mount, floor-standing, modular systems, stainless steel enclosures, IP55/IP66).',
+    '- LV Switchgear & Control from Schneider Electric, Siemens, and ABB.',
+    '- Automation & Control (PLCs, HMIs, SCADA, VFDs, drives, motion) from Siemens, Schneider Electric, Rockwell Automation, and ABB.',
+    '- Custom-built Control Panels, Drive Panels (VFD), and LV Distribution / MCC Panels.',
+    'Keep answers concise, practical, and friendly. Never invent specific prices, lead times, or stock availability; instead invite the visitor to submit an enquiry via the Contact Us page (/contact-us) for an accurate quotation.',
+  ].join(' ');
+
+  const model = new GoogleGenerativeAI(geminiKey).getGenerativeModel({
+    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    systemInstruction: sdaSystemInstruction,
+  });
   app.post('/api/chat', async (req, res) => {
     try {
-      const result = await model.generateContent(String(req.body.input || ''));
+      const prompt = String(req.body.input || '').trim();
+      if (!prompt) return res.status(400).json({ error: 'Please enter a message.' });
+      const result = await model.generateContent(prompt);
       res.json({ response: result.response.text() });
     } catch (error) {
       res.status(500).json({ error: 'Unable to generate a chat response.' });

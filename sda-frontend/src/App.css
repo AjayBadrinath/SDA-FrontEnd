@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-    
-    user-select: none;
-    -webkit-user-select: none;
-    
-  }
-
 :root {
   --navy-950: #061525;
   --navy-900: #0a243b;
@@ -47,7 +40,8 @@ img, video, iframe { max-width: 100%; }
 
 .brand-marquee { width: 100%; padding: 1rem 0 0; color: var(--steel-100); font-size: clamp(1.15rem, 3vw, 1.875rem); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 .brand-marquee h2 { margin: 0 1rem 0.75rem; line-height: 1.25; }
-.brand-marquee img { width: auto; max-width: 10rem; height: 4rem; margin: 0.5rem 1.5rem; object-fit: contain; }
+.brand-marquee img { width: auto; max-width: 10rem; height: 3.5rem; margin: 0; object-fit: contain; }
+.marquee-logo-pill { display: inline-flex; align-items: center; justify-content: center; height: 4.5rem; margin: 0.5rem 1.25rem; padding: 0.5rem 1.25rem; border-radius: 0.75rem; background: rgb(248 251 253 / 0.95); box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); }
 .hero-section { position: relative; padding: 2rem 1rem 3rem; }
 .hero-content { justify-content: center; }
 .hero-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
@@ -111,7 +105,28 @@ footer a:hover { color: var(--teal-400) !important; }
 .catalog-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgb(0 0 0 / 0.2); }
 .catalog-image-wrap { aspect-ratio: 16 / 10; background: #fff; }
 .catalog-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.catalog-card-copy { padding: 1rem; }
+.catalog-card-copy { display: flex; flex-direction: column; flex: 1; padding: 1rem; }
+.catalog-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgb(125 211 252 / 0.22); border-radius: 0.75rem; background: #eef5f9; transition: transform 180ms ease, box-shadow 180ms ease; }
+.catalog-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 1rem; }
+.quote-btn { display: inline-flex; align-items: center; padding: 0.45rem 0.85rem; border-radius: 0.45rem; background: #0f766e; color: #ffffff !important; font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: background 150ms ease; }
+.quote-btn:hover { background: #0d9488; color: #ffffff !important; }
+.datasheet-link { color: #0f766e; font-size: 0.82rem; font-weight: 700; text-decoration: underline; }
+.panel-quote-cta { display: inline-flex; align-items: center; padding: 0.75rem 1.35rem; border-radius: 0.55rem; background: #0f766e; color: #ffffff !important; font-size: 0.95rem; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgb(0 0 0 / 0.25); transition: background 150ms ease; }
+.panel-quote-cta:hover { background: #0d9488; color: #ffffff !important; }
+.profile-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+.profile-secondary-btn { display: inline-flex; align-items: center; padding: 0.75rem 1.25rem; border: 1px solid rgb(125 211 252 / 0.35); border-radius: 0.55rem; background: rgb(6 21 37 / 0.8); color: var(--steel-100) !important; font-size: 0.95rem; font-weight: 650; text-decoration: none; }
+.profile-secondary-btn:hover { border-color: var(--teal-400); color: var(--teal-400) !important; }
+
+.home-band { width: min(100% - 2rem, 1200px); margin: 1.5rem auto 2.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid rgb(125 211 252 / 0.22); border-radius: 1rem; background: rgb(6 21 37 / 0.78); box-shadow: 0 16px 40px rgb(0 0 0 / 0.22); }
+.home-band-header { margin-bottom: 1.5rem; }
+.home-band-header--row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.home-band-header h2 { margin: 0; color: var(--steel-100); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 750; line-height: 1.15; letter-spacing: -0.02em; }
+.home-band-link { color: var(--teal-400); font-weight: 700; text-decoration: none; }
+.home-band-link:hover { text-decoration: underline; }
+.industries-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.industry-card { padding: 1.25rem; border: 1px solid rgb(125 211 252 / 0.2); border-radius: 0.75rem; background: rgb(10 36 59 / 0.75); }
+.industry-card h3 { margin: 0; color: var(--steel-100); font-size: 1.05rem; font-weight: 700; }
+.industry-card p { margin: 0.5rem 0 0; color: var(--steel-300); font-size: 0.9rem; line-height: 1.55; }
 .catalog-card h2 { margin: 0; color: #0b2940; font-size: 1.05rem; font-weight: 750; line-height: 1.25; }
 .catalog-card p { margin: 0.5rem 0 0; color: #496276; font-size: 0.9rem; line-height: 1.5; }
 .brand-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
@@ -202,6 +217,8 @@ footer a:hover { color: var(--teal-400) !important; }
   .brand-card { min-height: 7.5rem; }
   .blog-page, .article-page, .blog-admin-page { width: calc(100% - 2rem); padding: 1.5rem 0; }
   .blog-grid { grid-template-columns: 1fr; }
+  .industries-grid { grid-template-columns: 1fr; }
+  .marquee-logo-pill { height: 3.5rem; margin: 0.25rem 0.6rem; padding: 0.35rem 0.75rem; }
   .blog-card { min-height: 0; }
   .blog-editor-row { grid-template-columns: 1fr; }
 }

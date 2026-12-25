@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 import { fetchSolutionPanel, urlFor } from './sanityClient';
 
@@ -29,9 +30,13 @@ export default function SolutionPanelPage({ panelType, fallbackTitle, fallbackIm
         {panel?.description && (
           <p className='mx-auto mt-3 max-w-2xl text-base font-normal text-slate-300'>{panel.description}</p>
         )}
-        <div className='mt-10'></div>
+        <div className='mt-6 flex justify-center'>
+          <Link className="panel-quote-cta" to={`/contact-us?product=${encodeURIComponent(heading)}`}>
+            Request a Quote for {heading} →
+          </Link>
+        </div>
 
-        <div className="product-detail-card shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex items-center">
+        <div className="product-detail-card shadow-[0_0_30px_aqua] z-0 m-auto mt-8 flex items-center">
           <img src={imageSrc} className="product-detail-image" alt={heading || fallbackAlt} />
         </div>
         <div className='mt-10'></div>

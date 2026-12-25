@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { fetchCatalogByCategory, urlFor } from './sanityClient';
 
 export default function ProductCatalog({ category, title, description, products, brands }) {
@@ -18,6 +19,7 @@ export default function ProductCatalog({ category, title, description, products,
               name: item.name,
               description: item.description,
               image: item.image ? urlFor(item.image).width(800).auto('format').url() : '',
+              datasheetUrl: item.datasheetUrl || '',
             }))
           );
         }
@@ -77,11 +79,29 @@ export default function ProductCatalog({ category, title, description, products,
             {displayedProducts.map((product) => (
               <article className="catalog-card" key={product.name}>
                 <div className="catalog-image-wrap">
-                  <img src={product.image} alt={product.name} />
+                  <img src={product.image} alt={product.name} loading="lazy" />
                 </div>
                 <div className="catalog-card-copy">
                   <h2>{product.name}</h2>
                   <p>{product.description}</p>
+                  <div className="catalog-card-actions">
+                    <Link
+                      className="quote-btn"
+                      to={`/contact-us?product=${encodeURIComponent(product.name)}`}
+                    >
+                      Request a Quote →
+                    </Link>
+                    {product.datasheetUrl && (
+                      <a
+                        className="datasheet-link"
+                        href={product.datasheetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Datasheet (PDF)
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -90,7 +110,7 @@ export default function ProductCatalog({ category, title, description, products,
           <div className="brand-grid" role="tabpanel">
             {displayedBrands.map((brand) => (
               <article className="brand-card" key={brand.name}>
-                <img src={brand.logo} alt={`${brand.name} logo`} />
+                <img src={brand.logo} alt={`${brand.name} logo`} loading="lazy" />
                 <div>
                   <h2>{brand.name}</h2>
                   <p>{brand.detail || 'Authorised product and solution support'}</p>

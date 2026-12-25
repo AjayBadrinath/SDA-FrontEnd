@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /blog-admin
+
+Sitemap: https://sdrives.co.in/sitemap.xml

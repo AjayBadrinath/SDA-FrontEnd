@@ -40,6 +40,12 @@ export const product = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'datasheet',
+      title: 'Product datasheet / brochure (PDF)',
+      type: 'file',
+      options: { accept: '.pdf' },
+    }),
+    defineField({
       name: 'order',
       title: 'Display order',
       type: 'number',

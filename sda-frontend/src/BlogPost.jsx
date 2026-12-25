@@ -53,6 +53,9 @@ export default function BlogPost() {
           setError('Blog post not found.');
         } else {
           setPost(data);
+          if (data.title) {
+            document.title = `${data.title} | SDA Insights`;
+          }
         }
       })
       .catch((requestError) => {
