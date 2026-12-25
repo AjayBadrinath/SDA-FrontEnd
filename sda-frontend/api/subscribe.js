@@ -1,3 +1,5 @@
+import { checkOrigin, checkRateLimit, verifyRecaptcha } from './_guard.js';
+
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -7,8 +9,25 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
+  if (!checkOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin.' });
+  }
+
+  if (!checkRateLimit(req, { key: 'subscribe', max: 5, windowMs: 10 * 60_000 })) {
+    return res.status(429).json({ error: 'Too many attempts. Please try again later.' });
+  }
+
+  if (req.body?.botcheck) {
+    return res.status(200).json({ message: 'Subscribed!' });
+  }
+
+  const captcha = await verifyRecaptcha(req.body?.recaptchaToken, 'subscribe');
+  if (!captcha.ok) {
+    return res.status(403).json({ error: captcha.error });
+  }
+
   const email = String(req.body?.email || '').trim().toLowerCase();
-  if (!isValidEmail(email)) {
+  if (!isValidEmail(email) || email.length > 200) {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
 

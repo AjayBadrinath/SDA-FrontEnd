@@ -1,3 +1,5 @@
+import { checkOrigin, checkRateLimit, verifyRecaptcha } from './_guard.js';
+
 const SDA_SYSTEM_INSTRUCTION = [
   'You are the helpful sales and technical pre-qualification assistant for Smart Drives Automation (SDA), an industrial automation firm founded in 2018 in Chennai, India.',
   'SDA provides sales, integration, and service support for leading industrial automation and electrical brands:',
@@ -13,6 +15,19 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
+  if (!checkOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin.' });
+  }
+
+  if (!checkRateLimit(req, { key: 'chat', max: 10, windowMs: 60_000 })) {
+    return res.status(429).json({ error: 'Too many messages. Please wait a minute and try again.' });
+  }
+
+  const captcha = await verifyRecaptcha(req.body?.recaptchaToken, 'chat');
+  if (!captcha.ok) {
+    return res.status(403).json({ error: captcha.error });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(503).json({ error: 'Assistant is not configured yet.' });
@@ -21,6 +36,9 @@ export default async function handler(req, res) {
   const prompt = String(req.body?.input || '').trim();
   if (!prompt) {
     return res.status(400).json({ error: 'Please enter a message.' });
+  }
+  if (prompt.length > 500) {
+    return res.status(400).json({ error: 'Message is too long (maximum 500 characters).' });
   }
 
   const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
@@ -34,6 +52,9 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SDA_SYSTEM_INSTRUCTION }] },
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            maxOutputTokens: 300,
+          },
         }),
       }
     );

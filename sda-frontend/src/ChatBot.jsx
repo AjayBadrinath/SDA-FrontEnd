@@ -14,6 +14,7 @@ import {
 import { styled } from '@mui/system';
 import { FaPaperPlane, FaCommentDots, FaTimes, FaWhatsapp } from 'react-icons/fa';
 import { BLOG_API_URL } from './blogApi';
+import { getRecaptchaToken } from './recaptcha';
 
 const MessageContainer = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'isUser',
@@ -79,10 +80,11 @@ const ChatBot = () => {
     setInputMessage('');
     try {
       setIsTyping(true);
+      const recaptchaToken = await getRecaptchaToken('chat');
       const res = await fetch(`${BLOG_API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input: newMessage.text }),
+        body: JSON.stringify({ input: newMessage.text, recaptchaToken }),
       });
       const data = await res.json();
       if (!res.ok || !data.response) {
@@ -250,6 +252,7 @@ const ChatBot = () => {
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
+                inputProps={{ maxLength: 500 }}
                 InputProps={{
                   endAdornment: (
                     <Button

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_API_URL } from './blogApi';
+import { getRecaptchaToken } from './recaptcha';
 
 export default function NewsletterBanner() {
   const [email, setEmail] = useState('');
@@ -16,10 +17,11 @@ export default function NewsletterBanner() {
     setFeedback('');
 
     try {
+      const recaptchaToken = await getRecaptchaToken('subscribe');
       const response = await fetch(`${BLOG_API_URL}/api/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: trimmed }),
+        body: JSON.stringify({ email: trimmed, recaptchaToken }),
       });
       const data = await response.json();
       if (!response.ok) {
