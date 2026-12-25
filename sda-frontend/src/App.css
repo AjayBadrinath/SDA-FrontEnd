@@ -36,6 +36,9 @@ img, video, iframe { max-width: 100%; }
 .site-title { flex: 1; margin-left: 1rem; font-size: clamp(0.9rem, 2vw, 1.25rem); font-weight: 650; letter-spacing: 0.045em; }
 .site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--steel-100); }
 .site-nav > button { white-space: nowrap; }
+.site-nav-link { color: var(--steel-100); text-decoration: none; white-space: nowrap; transition: color 150ms ease; }
+.site-nav-link:hover, .site-nav-link.is-active { color: var(--teal-400); }
+.route-loading { padding: 4rem 1rem; text-align: center; color: var(--steel-300); font-weight: 600; }
 .site-menu-button { margin-left: auto; color: white; font-size: 1.5rem; }
 
 .brand-marquee { width: 100%; padding: 1rem 0 0; color: var(--steel-100); font-size: clamp(1.15rem, 3vw, 1.875rem); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
@@ -80,6 +83,12 @@ img, video, iframe { max-width: 100%; }
 .contact-card p { color: var(--steel-300) !important; }
 .contact-card .text-red-500 { color: #fca5a5 !important; }
 .contact-card input, .contact-card textarea { color: #0b2940 !important; background: #f8fafc !important; }
+.contact-map-card { width: min(100%, 48rem); margin: 2rem auto 0; padding: 1.5rem; border: 1px solid rgb(125 211 252 / 0.28); border-radius: 1rem; background: rgb(6 21 37 / 0.78); box-shadow: 0 16px 40px rgb(0 0 0 / 0.25); }
+.contact-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.contact-map-header h2 { margin: 0; color: var(--steel-100); font-size: 1.45rem; font-weight: 750; }
+.contact-map-header p:last-child { margin: 0.25rem 0 0; color: var(--steel-300); font-size: 0.92rem; }
+.contact-map-frame { overflow: hidden; border-radius: 0.75rem; border: 1px solid rgb(125 211 252 / 0.22); }
+.contact-map-frame iframe { display: block; width: 100%; height: 360px; }
 .values-section { padding: 2rem 0; }
 .values-content { padding: 2rem 1rem; background: transparent !important; }
 .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; width: min(100%, 1200px); padding: 1rem; background: transparent !important; }
@@ -90,6 +99,8 @@ img, video, iframe { max-width: 100%; }
 footer { margin-top: 2rem; padding: 2rem 0 1rem; color: var(--steel-300); border-top: 1px solid rgb(125 211 252 / 0.2); background: rgb(3 15 27 / 0.6); }
 footer h5, footer a, footer p, footer span { color: var(--steel-100) !important; }
 footer a:hover { color: var(--teal-400) !important; }
+.footer-tagline { max-width: 26rem; color: var(--steel-300) !important; font-size: 0.92rem; line-height: 1.6; }
+.footer-contact-line { margin-top: 0.75rem; font-size: 0.92rem; color: var(--steel-300) !important; }
 
 .catalog-page { padding: 2rem 1rem 3rem; }
 .catalog-shell { width: min(100%, 1200px); margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid rgb(125 211 252 / 0.25); border-radius: 1rem; background: rgb(6 21 37 / 0.82); box-shadow: 0 16px 40px rgb(0 0 0 / 0.22); }

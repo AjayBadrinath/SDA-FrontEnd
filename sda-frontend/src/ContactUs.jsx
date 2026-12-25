@@ -81,7 +81,18 @@ export default function ContactUs() {
       <div className='contact-page flex flex-col z-0 justify-center'>
         <div className='mt-10'></div>
 
-        <div className="contact-card p-4 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex justify-center items-center">
+        <div className="contact-card p-6 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex flex-col items-center">
+          <div className="w-full max-w-lg mb-6 pb-5 border-b border-sky-200/20">
+            <p className="catalog-eyebrow">GET IN TOUCH</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Contact Smart Drives Automation</h1>
+            <p className="mt-2 text-sm text-slate-300">
+              Direct email:{' '}
+              <a href="mailto:badri@sdrives.in" className="text-teal-400 font-semibold underline">
+                badri@sdrives.in
+              </a>{' '}
+              · Mon – Sat, 9:00 AM – 6:00 PM IST
+            </p>
+          </div>
           <form className="w-full max-w-lg" onSubmit={onSubmit}>
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
             {requestedProduct && (
@@ -158,7 +169,36 @@ export default function ContactUs() {
           </form>
         </div>
 
-        <br />
+        <div className="contact-map-card">
+          <div className="contact-map-header">
+            <div>
+              <p className="catalog-eyebrow">OUR LOCATION</p>
+              <h2>Visit Smart Drives Automation</h2>
+              <p>Chennai, Tamil Nadu, India</p>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="panel-quote-cta"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+          <div className="contact-map-frame">
+            <iframe
+              title="Smart Drives Automation Location"
+              src="https://maps.google.com/maps?q=13.1112259,80.1870469(Smart%20Drives%20Automation)&z=15&output=embed"
+              width="100%"
+              height="360"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+
         <br />
         <hr />
         <Footer />
