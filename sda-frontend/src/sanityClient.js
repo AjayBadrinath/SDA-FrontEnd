@@ -66,3 +66,26 @@ export async function fetchCatalogByCategory(category) {
     { category }
   );
 }
+
+export async function fetchSolutionPanel(panelType) {
+  return sanityClient.fetch(
+    `*[_type == "solutionPanel" && panelType == $panelType][0] {
+      _id,
+      title,
+      description,
+      image
+    }`,
+    { panelType }
+  );
+}
+
+export async function fetchHeroSlides() {
+  return sanityClient.fetch(
+    `*[_type == "heroSlide"] | order(order asc, _createdAt asc) {
+      _id,
+      heading,
+      caption,
+      image
+    }`
+  );
+}
