@@ -1,5 +1,6 @@
 import { Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
+import NewsletterBanner from './NewsletterBanner';
 
 const LINKS = [
   {
@@ -32,7 +33,9 @@ const currentYear = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="relative w-full">
+    <>
+      <NewsletterBanner />
+      <footer className="relative w-full">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 justify-between gap-8 md:grid-cols-2">
           <div>
@@ -94,5 +97,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

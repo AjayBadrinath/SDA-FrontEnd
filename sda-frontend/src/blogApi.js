@@ -1,4 +1,4 @@
-export const BLOG_API_URL = import.meta.env.VITE_BLOG_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : 'https://sda-b3.vercel.app');
+export const BLOG_API_URL = import.meta.env.VITE_BLOG_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : '');
 
 export async function blogRequest(path, options = {}) {
   const response = await fetch(`${BLOG_API_URL}${path}`, options);
