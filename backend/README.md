@@ -6,7 +6,7 @@
 2. Set a long private `BLOG_ADMIN_KEY`.
 3. Run `npm ci` and then `npm start`.
 
-The API runs at `http://localhost:3001`. The frontend uses this address automatically during local development. The owner publishing page is at `/SDA-FrontEnd/blog-admin`.
+The API runs at `http://localhost:3001`. The frontend uses this address automatically during local development. The owner publishing page is at `/blog-admin`.
 
 ## Production configuration
 

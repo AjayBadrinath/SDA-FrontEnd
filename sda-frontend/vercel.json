@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "redirects": [
-    { "source": "/", "destination": "/sda-frontend", "permanent": true }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
