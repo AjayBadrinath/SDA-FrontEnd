@@ -31,7 +31,7 @@ ptext:"Electrical Cabinets And Motors "
 const se2 = useContext(SectionContext);
 
 const scrollToNextSection = () => {
-  se2.current.scrollIntoView({ behavior: 'smooth' });
+  se2?.current?.scrollIntoView({ behavior: 'smooth' });
 };
     return(
         

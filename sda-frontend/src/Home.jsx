@@ -6,7 +6,7 @@ import Hero1 from './Hero1'
 import { Footer } from './Footer'
 
 import MainMarquee from './MainMarquee'
-
+import { SectionContext } from './SectionContext'
 
 import ChatBot from './ChatBot'
 
@@ -25,7 +25,9 @@ export default function Home() {
     
     <MainMarquee/>
  
-    <Hero1/>
+    <SectionContext.Provider value={se2}>
+      <Hero1/>
+    </SectionContext.Provider>
     <ChatBot/>
     <div className='values-section'>
        

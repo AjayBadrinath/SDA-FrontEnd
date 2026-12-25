@@ -4,6 +4,7 @@ import { styled } from "@mui/system";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 import { FaPaperPlane, FaCommentDots, FaTimes } from "react-icons/fa";
+import { BLOG_API_URL } from "./blogApi";
 
 const MessageContainer = styled(Box)(({ theme, isUser }) => ({
   display: "flex",
@@ -62,17 +63,18 @@ const ChatBot = () => {
     setInputMessage("");
     try {
       setIsTyping(true);
-      // Backend to  Gemini API call for response
-      const Gemini_AI = await fetch('https://sda-b3.vercel.app/api/chat', {
+      // Backend to Gemini API call for response
+      const res = await fetch(`${BLOG_API_URL}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ input: newMessage.text })
       });
-      const data = await Gemini_AI.json();
-      console.log(data);
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const data = await res.json();
+      if (!res.ok || !data.response) {
+        throw new Error(data.error || 'Unable to get a response.');
+      }
       const response = {
         id: Date.now() + 1,
         text: data.response,
@@ -82,7 +84,7 @@ const ChatBot = () => {
       
       setMessages((prevMessages) => [...prevMessages, response]);
     } catch (error) {
-      setError("Failed to send message. Please try again.");
+      setError(error.message || "Failed to send message. Please try again.");
     } finally {
       setIsTyping(false);
     }
@@ -99,8 +101,8 @@ const ChatBot = () => {
     <div>
       {!isOpen && (
         <IconButton
-          color="red"
-          sx={{ position: "fixed", bottom: { xs: 12, sm: 20 }, right: { xs: 12, sm: 20 }, zIndex: 1500 }}
+          aria-label="Open chat"
+          sx={{ position: "fixed", bottom: { xs: 12, sm: 20 }, right: { xs: 12, sm: 20 }, zIndex: 1500, color: "#ef4444" }}
           onClick={() => setIsOpen(true)}
         >
           <FaCommentDots size={30} />
@@ -175,7 +177,7 @@ const ChatBot = () => {
                 placeholder="Type a message"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyDown={handleKeyPress}
                 InputProps={{
                   endAdornment: (
                     <Button
