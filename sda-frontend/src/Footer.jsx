@@ -44,8 +44,8 @@ export function Footer() {
                 Smart Drives Automation
               </Typography>
               <p className="footer-tagline">
-                Industrial automation, LV switchgear, nVent HOFFMAN enclosures, and custom Control, Drive &amp; LV panel
-                solutions since 2018.
+                Authorised distributor &amp; sales and service partner for nVent HOFFMAN enclosures, LV switchgear,
+                industrial automation products, and panel solutions since 2018.
               </p>
               <p className="footer-contact-line">
                 Plot No. 1266, 66th Street, Near New Water Tank, Korattur, Chennai - 600 080

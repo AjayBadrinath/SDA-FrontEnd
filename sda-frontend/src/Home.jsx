@@ -5,7 +5,6 @@ import Hero1 from './Hero1';
 import { Footer } from './Footer';
 import MainMarquee from './MainMarquee';
 import { SectionContext } from './SectionContext';
-import ChatBot from './ChatBot';
 import { fetchBlogPosts, urlFor } from './sanityClient';
 
 const INDUSTRIES = [
@@ -58,7 +57,6 @@ export default function Home() {
         <SectionContext.Provider value={se2}>
           <Hero1 />
         </SectionContext.Provider>
-        <ChatBot />
 
         <div className='values-section'>
           <section ref={se2} className="values-content z-0 flex justify-center bg-black">

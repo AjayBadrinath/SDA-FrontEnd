@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Analytics } from '@vercel/analytics/react';
 import Home from './Home';
 import NavBar from './NavBar';
+import ChatBot from './ChatBot';
 
 const VFD = lazy(() => import('./VFD'));
 const AutoCntl = lazy(() => import('./AutoCntl'));
@@ -13,7 +14,6 @@ const DrivePanel = lazy(() => import('./DrivePanel'));
 const LVPanel = lazy(() => import('./LVPanel'));
 const ContactUs = lazy(() => import('./ContactUs'));
 const Submitted = lazy(() => import('./Submitted'));
-const ChatBot = lazy(() => import('./ChatBot'));
 const Blogs = lazy(() => import('./Blogs'));
 const BlogPost = lazy(() => import('./BlogPost'));
 const BlogAdmin = lazy(() => import('./BlogAdmin'));
@@ -73,6 +73,7 @@ function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </Suspense>
+      <ChatBot />
       <Analytics />
     </Router>
   );

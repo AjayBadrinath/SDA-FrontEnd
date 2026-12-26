@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Box,
   TextField,
@@ -21,14 +22,14 @@ const MessageContainer = styled(Box, {
 })(({ theme, isUser }) => ({
   display: 'flex',
   justifyContent: isUser ? 'flex-end' : 'flex-start',
-  marginBottom: theme.spacing(1),
+  marginBottom: theme.spacing(1.25),
 }));
 
 const MessageBubble = styled(Paper, {
   shouldForwardProp: (prop) => prop !== 'isUser',
 })(({ theme, isUser }) => ({
-  padding: theme.spacing(1, 1.5),
-  maxWidth: '80%',
+  padding: theme.spacing(1.1, 1.5),
+  maxWidth: '86%',
   borderRadius: theme.spacing(1.5),
   backgroundColor: isUser ? '#0f766e' : '#123653',
   color: '#f8fafc',
@@ -50,10 +51,91 @@ const TypingIndicator = styled(Box)(({ theme }) => ({
 
 const WELCOME_MESSAGE = {
   id: 'welcome',
-  text: 'Hi! Ask me about Smart Drives Automation products — nVent HOFFMAN enclosures, LV switchgear, VFDs, automation, or custom Control/Drive/LV panels.',
+  text: 'Hi! I’m the **SDA Assistant**. Ask me anything about Smart Drives Automation — products, brands, datasheets, blogs, or our Chennai office — and I’ll guide you right to the page you need.',
   isUser: false,
   timestamp: new Date().toISOString(),
 };
+
+const QUICK_PROMPTS = [
+  'Show me nVent enclosures',
+  'What brands do you distribute?',
+  'Where is your office located?',
+  'Show latest blogs',
+];
+
+function renderInlineFormatted(text, keyPrefix, onNavigate) {
+  const tokenRegex = /(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*)/g;
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  let idx = 0;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    if (match[2] && match[3]) {
+      const label = match[2];
+      const href = match[3].trim();
+      const isInternal = href.startsWith('/');
+      if (isInternal) {
+        parts.push(
+          <Link
+            key={`${keyPrefix}-link-${idx++}`}
+            to={href}
+            onClick={onNavigate}
+            style={{
+              color: '#5eead4',
+              fontWeight: 700,
+              textDecoration: 'underline',
+              textUnderlineOffset: '2px',
+            }}
+          >
+            {label}
+          </Link>
+        );
+      } else {
+        parts.push(
+          <a
+            key={`${keyPrefix}-ext-${idx++}`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: '#5eead4',
+              fontWeight: 700,
+              textDecoration: 'underline',
+              textUnderlineOffset: '2px',
+            }}
+          >
+            {label} ↗
+          </a>
+        );
+      }
+    } else if (match[4]) {
+      parts.push(<strong key={`${keyPrefix}-b-${idx++}`}>{match[4]}</strong>);
+    }
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function FormattedMessage({ text, onNavigate }) {
+  const lines = String(text || '').split('\n');
+  return (
+    <Box sx={{ fontSize: '0.875rem', lineHeight: 1.55, wordBreak: 'break-word' }}>
+      {lines.map((line, i) => (
+        <Box key={i} sx={{ minHeight: line.trim() === '' ? '0.5rem' : 'auto' }}>
+          {renderInlineFormatted(line, `l${i}`, onNavigate)}
+        </Box>
+      ))}
+    </Box>
+  );
+}
 
 const ChatBot = () => {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
@@ -66,25 +148,34 @@ const ChatBot = () => {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages, isTyping]);
 
-  const handleSendMessage = async () => {
-    if (inputMessage.trim() === '') return;
+  const sendText = async (rawText) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isTyping) return;
+
     const newMessage = {
       id: Date.now(),
-      text: inputMessage.trim(),
+      text: trimmed,
       isUser: true,
       timestamp: new Date().toISOString(),
     };
+
+    const history = messages
+      .filter((m) => m.id !== 'welcome')
+      .slice(-6)
+      .map((m) => ({ text: m.text, isUser: m.isUser }));
+
     setMessages((prevMessages) => [...prevMessages, newMessage]);
     setInputMessage('');
+
     try {
       setIsTyping(true);
       const recaptchaToken = await getRecaptchaToken('chat');
       const res = await fetch(`${BLOG_API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input: newMessage.text, recaptchaToken }),
+        body: JSON.stringify({ input: trimmed, history, recaptchaToken }),
       });
       const data = await res.json();
       if (!res.ok || !data.response) {
@@ -106,10 +197,18 @@ const ChatBot = () => {
     }
   };
 
+  const handleSendMessage = () => sendText(inputMessage);
+
   const handleKeyDown = (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       handleSendMessage();
+    }
+  };
+
+  const handleNavigateFromChat = () => {
+    if (window.innerWidth < 640) {
+      setIsOpen(false);
     }
   };
 
@@ -170,8 +269,8 @@ const ChatBot = () => {
             position: 'fixed',
             bottom: { xs: 12, sm: 20 },
             right: { xs: 12, sm: 20 },
-            width: { xs: 'calc(100vw - 24px)', sm: '370px' },
-            height: { xs: 'min(72svh, 460px)', sm: '440px' },
+            width: { xs: 'calc(100vw - 24px)', sm: '390px' },
+            height: { xs: 'min(76svh, 500px)', sm: '490px' },
             p: 0,
             boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
             borderRadius: 2.5,
@@ -204,7 +303,7 @@ const ChatBot = () => {
                   SDA Assistant
                 </Typography>
                 <Typography variant="caption" sx={{ color: '#2dd4bf' }}>
-                  Smart Drives Automation
+                  Smart Drives Automation · Live Site Guide
                 </Typography>
               </Box>
               <IconButton
@@ -219,15 +318,36 @@ const ChatBot = () => {
               {messages.map((message) => (
                 <MessageContainer key={message.id} isUser={message.isUser}>
                   <MessageBubble isUser={message.isUser}>
-                    <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
-                      {message.text}
-                    </Typography>
+                    <FormattedMessage text={message.text} onNavigate={handleNavigateFromChat} />
                     <Timestamp variant="caption">
                       {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </Timestamp>
                   </MessageBubble>
                 </MessageContainer>
               ))}
+              {messages.length === 1 && !isTyping && (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: 1 }}>
+                  {QUICK_PROMPTS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => sendText(q)}
+                      style={{
+                        padding: '0.35rem 0.7rem',
+                        borderRadius: '9999px',
+                        border: '1px solid rgba(45, 212, 191, 0.45)',
+                        background: 'rgba(15, 118, 110, 0.2)',
+                        color: '#99f6e4',
+                        fontSize: '0.78rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </Box>
+              )}
               {isTyping && (
                 <TypingIndicator>
                   <CircularProgress size={16} sx={{ mr: 1, color: '#2dd4bf' }} />
@@ -248,7 +368,7 @@ const ChatBot = () => {
               <TextField
                 fullWidth
                 variant="outlined"
-                placeholder="Ask about products or panels…"
+                placeholder="Ask about products, brands, or pages…"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
