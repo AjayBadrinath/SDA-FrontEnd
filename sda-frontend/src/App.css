@@ -1103,6 +1103,129 @@ footer a:hover {
   line-height: 1.55;
 }
 
+.seo-landing-page {
+  width: min(100% - 2rem, 1150px);
+  margin: 0 auto;
+  padding: 2.5rem 0 1.5rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.seo-landing-hero,
+.seo-section {
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border: 1px solid rgb(125 211 252 / 0.24);
+  border-radius: 1rem;
+  background: rgb(6 21 37 / 0.82);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.22);
+}
+
+.seo-landing-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.seo-landing-lead {
+  max-width: 48rem;
+  margin: 1rem 0 0;
+  color: var(--steel-300);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.seo-brand-pills,
+.seo-hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.seo-brand-pill {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgb(45 212 191 / 0.45);
+  border-radius: 9999px;
+  background: rgb(15 118 110 / 0.22);
+  color: #99f6e4;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.seo-hub-pill {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgb(125 211 252 / 0.28);
+  border-radius: 9999px;
+  background: rgb(10 36 59 / 0.8);
+  color: var(--steel-100);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.seo-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.seo-section h2 {
+  margin: 0 0 1rem;
+  color: var(--steel-100);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.seo-section-copy {
+  margin: 0;
+  color: var(--steel-300);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.seo-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.seo-faq-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.seo-faq-item {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgb(125 211 252 / 0.2);
+  border-radius: 0.75rem;
+  background: rgb(10 36 59 / 0.65);
+}
+
+.seo-faq-item h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.seo-faq-item p {
+  margin: 0.5rem 0 0;
+  color: var(--steel-300);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .seo-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .catalog-card h2 {
   margin: 0;
   color: #0b2940;

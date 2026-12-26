@@ -123,6 +123,7 @@ WEBSITE NAVIGATION MAP (ALWAYS use Markdown links so the user can click straight
 - Blogs & Technical Insights: [Blogs & Insights](/blogs)
 - Contact Us / Request a Quote: [Contact Us](/contact-us) (or pre-filled quote link: [Request a Quote](/contact-us?product=ProductName))
 - AI Paste BOM / Bulk Part-List RFQ: [AI BOM Quote Parser](/contact-us?mode=bom)
+- Chennai Distributor Guides: [nVent HOFFMAN Enclosures Chennai](/nvent-hoffman-chennai), [LV Switchgear Distributor Chennai](/lv-switchgear-distributor-chennai), [PLC, HMI & VFD Distributor Chennai](/industrial-automation-vfd-chennai)
 - Office Location on Maps: [View on Google Maps](https://maps.app.goo.gl/3Z5DFrUe7QdRw83e6)
 - LinkedIn: [Smart Drives Automation on LinkedIn](https://www.linkedin.com/company/smart-drives-automation/home/)
 

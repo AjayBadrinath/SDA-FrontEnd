@@ -17,6 +17,7 @@ const Submitted = lazy(() => import('./Submitted'));
 const Blogs = lazy(() => import('./Blogs'));
 const BlogPost = lazy(() => import('./BlogPost'));
 const BlogAdmin = lazy(() => import('./BlogAdmin'));
+const BrandLandingPage = lazy(() => import('./BrandLandingPage'));
 
 const PAGE_TITLES = {
   '/': 'Smart Drives Automation — Industrial Automation & Control Solutions',
@@ -32,6 +33,9 @@ const PAGE_TITLES = {
   '/blogs': 'SDA Insights & Blogs | Smart Drives Automation',
   '/blog-admin': 'Content Management | Smart Drives Automation',
   '/Chat': 'SDA Assistant | Smart Drives Automation',
+  '/nvent-hoffman-chennai': 'nVent HOFFMAN Authorised Channel Partner in Chennai | Smart Drives Automation',
+  '/lv-switchgear-distributor-chennai': 'LV Switchgear Distributor in Chennai — Schneider, Siemens & ABB | Smart Drives Automation',
+  '/industrial-automation-vfd-chennai': 'Industrial Automation, PLC, HMI & VFD Distributor in Chennai | Smart Drives Automation',
 };
 
 function PageTitleManager() {
@@ -68,6 +72,9 @@ function App() {
           <Route path="blogs" element={<Blogs />} />
           <Route path="blogs/:slug" element={<BlogPost />} />
           <Route path="blog-admin" element={<BlogAdmin />} />
+          <Route path="nvent-hoffman-chennai" element={<BrandLandingPage pageKey="nvent" />} />
+          <Route path="lv-switchgear-distributor-chennai" element={<BrandLandingPage pageKey="switchgear" />} />
+          <Route path="industrial-automation-vfd-chennai" element={<BrandLandingPage pageKey="automation" />} />
           <Route path="sda-frontend" element={<Home />} />
           <Route path="SDA-FrontEnd" element={<Home />} />
           <Route path="*" element={<Home />} />

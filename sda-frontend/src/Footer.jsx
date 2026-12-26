@@ -86,7 +86,19 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="mt-10 flex w-full flex-col items-center justify-center border-t border-sky-200/15 py-4 md:flex-row md:justify-between">
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sky-200/10 pt-5 text-xs">
+            <span className="uppercase tracking-wider opacity-60">Chennai Distributor Guides:</span>
+            <Link to="/nvent-hoffman-chennai" className="underline opacity-85 hover:opacity-100">
+              nVent HOFFMAN Enclosures Chennai
+            </Link>
+            <Link to="/lv-switchgear-distributor-chennai" className="underline opacity-85 hover:opacity-100">
+              LV Switchgear Distributor Chennai
+            </Link>
+            <Link to="/industrial-automation-vfd-chennai" className="underline opacity-85 hover:opacity-100">
+              PLC, HMI &amp; VFD Distributor Chennai
+            </Link>
+          </div>
+          <div className="mt-6 flex w-full flex-col items-center justify-center border-t border-sky-200/15 py-4 md:flex-row md:justify-between">
             <Typography
               variant="small"
               className="mb-2 text-center font-normal text-blue-gray-900 md:mb-0"
