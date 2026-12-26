@@ -1,5 +1,14 @@
 # Smart Drives Automation — Official Website & Platform
 
+![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite_5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Sanity](https://img.shields.io/badge/Sanity_CMS-F03E2F?style=for-the-badge&logo=sanity&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Resend](https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white)
+![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
+
 Production web application, headless CMS, and serverless AI/automation platform for **Smart Drives Automation (SDA)** (`https://sdrives.co.in`) — an authorised distributor and sales & service partner for **nVent HOFFMAN** enclosures, **Schneider Electric**, **Siemens**, **ABB**, **Rockwell Automation**, and **Mitsubishi Electric** in Korattur, Chennai.
 
 ---
@@ -8,31 +17,31 @@ Production web application, headless CMS, and serverless AI/automation platform 
 
 ```mermaid
 flowchart TB
-    User["Visitor / Industrial Buyer (Browser)"]
-    Owner["SDA Admin / Owner"]
+    User["👤 Visitor / Industrial Buyer (Browser)"]
+    Owner["🧑‍💼 SDA Admin / Owner"]
 
-    subgraph Vercel["Vercel Project: sda-front-end1 (https://sdrives.co.in)"]
-        Firewall["Vercel Firewall & Analytics"]
-        SPA["React 18 + Vite 5 SPA (sda-frontend/src)"]
-        subgraph API["Vercel Serverless Functions (sda-frontend/api)"]
-            Guard["Shared Security Guard (_guard.js: Origin, IP Rate Limit)"]
-            ChatAPI["POST /api/chat"]
-            BomAPI["POST /api/parse-bom"]
-            SubAPI["POST /api/subscribe"]
-            HookAPI["POST /api/webhooks/sanity"]
+    subgraph Vercel["▲ Vercel Project: sda-front-end1 (https://sdrives.co.in)"]
+        Firewall["🛡️ Vercel Firewall & 📊 Analytics"]
+        SPA["⚛️ React 18 + ⚡ Vite 5 SPA (sda-frontend/src)"]
+        subgraph API["⚙️ Vercel Serverless Functions (sda-frontend/api)"]
+            Guard["🔒 Shared Security Guard (_guard.js: Origin, IP Rate Limit)"]
+            ChatAPI["💬 POST /api/chat"]
+            BomAPI["📋 POST /api/parse-bom"]
+            SubAPI["📬 POST /api/subscribe"]
+            HookAPI["🔔 POST /api/webhooks/sanity"]
         end
     end
 
-    subgraph Sanity["Sanity CMS (Project: lyp82evs)"]
-        Studio["Sanity Studio (https://sdrives.sanity.studio)"]
-        Dataset["Production Dataset & Asset CDN (Blogs, Products, Brands, Panels, Hero, Certificates, PDFs)"]
-        Webhook["Sanity Webhook (on Create: post / product)"]
+    subgraph Sanity["🟥 Sanity CMS (Project: lyp82evs)"]
+        Studio["✍️ Sanity Studio (https://sdrives.sanity.studio)"]
+        Dataset["🗄️ Production Dataset & 🖼️ Asset CDN (Blogs, Products, Brands, Panels, Hero, Certificates, PDFs)"]
+        Webhook["⚡ Sanity Webhook (on Create: post / product)"]
     end
 
-    Gemini["Google Gemini API (gemini-3.5-flash-lite)"]
-    Resend["Resend (Contacts Audience & Transactional Batch Email)"]
-    Web3Forms["Web3Forms (Contact, AI BOM & Calculator RFQ Delivery)"]
-    Maps["Google Maps Embed & Search Console"]
+    Gemini["✨ Google Gemini API (gemini-3.5-flash-lite)"]
+    Resend["📧 Resend (Contacts Audience & Batch Email)"]
+    Web3Forms["📨 Web3Forms (Contact, AI BOM & Calculator RFQs)"]
+    Maps["📍 Google Maps Embed & 🔍 Search Console"]
 
     User --> Firewall --> SPA
     SPA -- "GROQ Read Queries" --> Dataset
