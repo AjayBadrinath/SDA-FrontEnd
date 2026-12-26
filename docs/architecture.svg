@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05121f"/>
+      <stop offset="55%" stop-color="#092136"/>
+      <stop offset="100%" stop-color="#061828"/>
+    </linearGradient>
+    <linearGradient id="vercelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c263e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#071a2c" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sanityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1218"/>
+      <stop offset="100%" stop-color="#180d14"/>
+    </linearGradient>
+    <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" rx="18" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1198" height="758" rx="17" fill="none" stroke="#7dd3fc" stroke-opacity="0.18"/>
+
+  <!-- Header -->
+  <text x="44" y="46" fill="#2dd4bf" font-size="12" font-weight="800" letter-spacing="2.2">SYSTEM ARCHITECTURE</text>
+  <text x="44" y="74" fill="#ffffff" font-size="24" font-weight="800">Smart Drives Automation — sdrives.co.in</text>
+  <text x="1156" y="68" text-anchor="end" fill="#94a3b8" font-size="13">React · Vite · Vercel · Sanity · Gemini · Resend · Web3Forms</text>
+
+  <!-- ==================== TOP ACTORS ==================== -->
+  <!-- Visitor Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="108" width="270" height="72" rx="12" fill="#0d2b45" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <!-- Browser/User Vector Icon -->
+    <rect x="60" y="124" width="40" height="40" rx="10" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <circle cx="80" cy="139" r="6" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+    <path d="M69 156 c2-6 20-6 22 0" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+    <text x="114" y="140" fill="#ffffff" font-size="15" font-weight="700">Industrial Buyer / Visitor</text>
+    <text x="114" y="160" fill="#b8cce0" font-size="12">Browser · sdrives.co.in</text>
+  </g>
+
+  <!-- Owner Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="886" y="108" width="270" height="72" rx="12" fill="#241218" stroke="#f03e2f" stroke-opacity="0.5"/>
+    <!-- Admin Vector Icon -->
+    <rect x="902" y="124" width="40" height="40" rx="10" fill="#f03e2f" fill-opacity="0.2" stroke="#f87171" stroke-opacity="0.6"/>
+    <circle cx="922" cy="139" r="6" fill="none" stroke="#fca5a5" stroke-width="2"/>
+    <path d="M911 156 c2-6 20-6 22 0" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+    <text x="956" y="140" fill="#ffffff" font-size="15" font-weight="700">SDA Admin / Owner</text>
+    <text x="956" y="160" fill="#fca5a5" font-size="12">Sanity Studio &amp; Inbox (badri@sdrives.in)</text>
+  </g>
+
+  <!-- ==================== VERCEL CONTAINER ==================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="218" width="710" height="330" rx="16" fill="url(#vercelGrad)" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Vercel Triangle Logo -->
+    <rect x="64" y="234" width="32" height="32" rx="8" fill="#000000" stroke="#ffffff" stroke-opacity="0.2"/>
+    <polygon points="80,242 90,259 70,259" fill="#ffffff"/>
+    <text x="108" y="255" fill="#ffffff" font-size="16" font-weight="800">Vercel — sda-front-end1</text>
+    <text x="315" y="255" fill="#94a3b8" font-size="12.5">Firewall · Edge CDN · @vercel/analytics</text>
+
+    <!-- Frontend SPA Box -->
+    <rect x="64" y="282" width="320" height="246" rx="12" fill="#081c2e" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <!-- React Atom Logo -->
+    <g transform="translate(82, 298)">
+      <rect width="34" height="34" rx="8" fill="#102a43"/>
+      <circle cx="17" cy="17" r="2.6" fill="#61DAFB"/>
+      <ellipse cx="17" cy="17" rx="11" ry="4.4" fill="none" stroke="#61DAFB" stroke-width="1.4"/>
+      <ellipse cx="17" cy="17" rx="11" ry="4.4" fill="none" stroke="#61DAFB" stroke-width="1.4" transform="rotate(60 17 17)"/>
+      <ellipse cx="17" cy="17" rx="11" ry="4.4" fill="none" stroke="#61DAFB" stroke-width="1.4" transform="rotate(120 17 17)"/>
+    </g>
+    <!-- Vite Bolt Logo -->
+    <g transform="translate(122, 298)">
+      <rect width="34" height="34" rx="8" fill="#1e1b4b"/>
+      <polygon points="19,6 10,19 16,19 14,28 24,15 18,15" fill="#FACC15" stroke="#818CF8" stroke-width="0.9"/>
+    </g>
+    <text x="166" y="313" fill="#ffffff" font-size="14" font-weight="700">React 18 + Vite 5 SPA</text>
+    <text x="166" y="330" fill="#7dd3fc" font-size="11.5">sda-frontend/src · Code-Split Routes</text>
+
+    <!-- Feature Pills inside SPA -->
+    <rect x="80" y="348" width="288" height="34" rx="7" fill="#0e2c47"/>
+    <text x="92" y="369" fill="#e8f0f7" font-size="12" font-weight="600">Catalogues, Panels, Blogs &amp; Partner Certificate</text>
+
+    <rect x="80" y="390" width="288" height="34" rx="7" fill="#0e2c47"/>
+    <text x="92" y="411" fill="#e8f0f7" font-size="12" font-weight="600">AI Paste-Your-BOM RFQ &amp; Global SDA Assistant</text>
+
+    <rect x="80" y="432" width="288" height="34" rx="7" fill="#0e2c47"/>
+    <text x="92" y="453" fill="#e8f0f7" font-size="12" font-weight="600">Engineer’s Toolkit (/tools) + Quick Quote Modal</text>
+
+    <rect x="80" y="474" width="288" height="34" rx="7" fill="#0e2c47"/>
+    <text x="92" y="495" fill="#2dd4bf" font-size="12" font-weight="600">Chennai SEO Pages · JSON-LD · sitemap.xml</text>
+
+    <!-- Serverless Functions Box -->
+    <rect x="408" y="282" width="326" height="246" rx="12" fill="#081c2e" stroke="#2dd4bf" stroke-opacity="0.4"/>
+    <!-- Node/Serverless Icon -->
+    <g transform="translate(424, 298)">
+      <rect width="34" height="34" rx="8" fill="#0f2f2b" stroke="#2dd4bf" stroke-opacity="0.5"/>
+      <polygon points="17,7 26,12 26,22 17,27 8,22 8,12" fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
+      <circle cx="17" cy="17" r="3" fill="#2dd4bf"/>
+    </g>
+    <text x="468" y="313" fill="#ffffff" font-size="14" font-weight="700">Serverless Functions</text>
+    <text x="468" y="330" fill="#2dd4bf" font-size="11.5">sda-frontend/api/* (Server-Only Secrets)</text>
+
+    <!-- Guard Bar -->
+    <rect x="424" y="346" width="294" height="28" rx="6" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <text x="436" y="364" fill="#99f6e4" font-size="11.5" font-weight="700">_guard.js · Origin Lock &amp; Per-IP Rate Limiting</text>
+
+    <!-- 4 Endpoints -->
+    <rect x="424" y="384" width="294" height="30" rx="6" fill="#0e2c47"/>
+    <text x="436" y="403" fill="#ffffff" font-size="12" font-weight="700">POST /api/chat</text>
+    <text x="548" y="403" fill="#b8cce0" font-size="11.5">Sanity-aware Assistant</text>
+
+    <rect x="424" y="420" width="294" height="30" rx="6" fill="#0e2c47"/>
+    <text x="436" y="439" fill="#ffffff" font-size="12" font-weight="700">POST /api/parse-bom</text>
+    <text x="580" y="439" fill="#b8cce0" font-size="11.5">BOM JSON Extractor</text>
+
+    <rect x="424" y="456" width="294" height="30" rx="6" fill="#0e2c47"/>
+    <text x="436" y="475" fill="#ffffff" font-size="12" font-weight="700">POST /api/subscribe</text>
+    <text x="572" y="475" fill="#b8cce0" font-size="11.5">Add Resend Contact</text>
+
+    <rect x="424" y="492" width="294" height="30" rx="6" fill="#241218" stroke="#f03e2f" stroke-opacity="0.4"/>
+    <text x="436" y="511" fill="#fca5a5" font-size="12" font-weight="700">POST /api/webhooks/sanity</text>
+    <text x="618" y="511" fill="#e8f0f7" font-size="11">Batch Alerts</text>
+  </g>
+
+  <!-- ==================== SANITY CMS CONTAINER ==================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="794" y="218" width="362" height="330" rx="16" fill="url(#sanityGrad)" stroke="#f03e2f" stroke-opacity="0.48" stroke-width="1.5"/>
+    <!-- Sanity Brand Icon -->
+    <rect x="814" y="234" width="32" height="32" rx="8" fill="#F03E2F"/>
+    <text x="830" y="256" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">S</text>
+    <text x="858" y="255" fill="#ffffff" font-size="16" font-weight="800">Sanity CMS (lyp82evs)</text>
+
+    <!-- Studio Box -->
+    <rect x="814" y="282" width="322" height="66" rx="10" fill="#1c0f15" stroke="#f87171" stroke-opacity="0.35"/>
+    <text x="830" y="308" fill="#ffffff" font-size="13.5" font-weight="700">Sanity Studio v3</text>
+    <text x="830" y="328" fill="#fca5a5" font-size="12">https://sdrives.sanity.studio (Admin Auth)</text>
+
+    <!-- Dataset Box -->
+    <rect x="814" y="364" width="322" height="94" rx="10" fill="#1c0f15" stroke="#f87171" stroke-opacity="0.35"/>
+    <text x="830" y="388" fill="#ffffff" font-size="13.5" font-weight="700">Production Dataset &amp; Asset CDN</text>
+    <text x="830" y="409" fill="#e2e8f0" font-size="11.5">• Blog Posts (Portable Text + Cover Images)</text>
+    <text x="830" y="427" fill="#e2e8f0" font-size="11.5">• Products (+ PDF Datasheets) &amp; Partner Brands</text>
+    <text x="830" y="445" fill="#e2e8f0" font-size="11.5">• Solution Panels, Hero Slides &amp; Certificates</text>
+
+    <!-- Webhook Box -->
+    <rect x="814" y="474" width="322" height="54" rx="10" fill="#2c1219" stroke="#f03e2f" stroke-opacity="0.55"/>
+    <text x="830" y="497" fill="#ffffff" font-size="13" font-weight="700">Sanity Webhook (on Create)</text>
+    <text x="830" y="515" fill="#fca5a5" font-size="11.5">Filter: _type in ["post", "product"]</text>
+  </g>
+
+  <!-- ==================== BOTTOM EXTERNAL SERVICES ==================== -->
+  <!-- Google Gemini -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="608" width="265" height="114" rx="14" fill="#0b1f36" stroke="#818cf8" stroke-opacity="0.5"/>
+    <!-- Gemini 4-Point Sparkle Icon -->
+    <rect x="62" y="624" width="40" height="40" rx="10" fill="#172554"/>
+    <path d="M82 630 C83 639 87 643 96 644 C87 645 83 649 82 658 C81 649 77 645 68 644 C77 643 81 639 82 630 Z" fill="url(#geminiGrad)"/>
+    <text x="114" y="641" fill="#ffffff" font-size="15" font-weight="800">Google Gemini API</text>
+    <text x="114" y="659" fill="#93c5fd" font-size="12">gemini-3.5-flash-lite</text>
+    <text x="62" y="688" fill="#cbd5e1" font-size="11.5">SDA Assistant Q&amp;A + Navigation</text>
+    <text x="62" y="706" fill="#cbd5e1" font-size="11.5">Structured JSON BOM Extraction</text>
+  </g>
+
+  <!-- Resend -->
+  <g filter="url(#cardShadow)">
+    <rect x="331" y="608" width="265" height="114" rx="14" fill="#0b1f36" stroke="#e2e8f0" stroke-opacity="0.35"/>
+    <!-- Resend R Logo -->
+    <rect x="349" y="624" width="40" height="40" rx="10" fill="#000000" stroke="#ffffff" stroke-opacity="0.25"/>
+    <text x="369" y="652" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">R</text>
+    <text x="401" y="641" fill="#ffffff" font-size="15" font-weight="800">Resend</text>
+    <text x="401" y="659" fill="#cbd5e1" font-size="12">api.resend.com · sdrives.co.in</text>
+    <text x="349" y="688" fill="#cbd5e1" font-size="11.5">Private Global Contacts Audience</text>
+    <text x="349" y="706" fill="#cbd5e1" font-size="11.5">Automated Blog &amp; Product Alerts</text>
+  </g>
+
+  <!-- Web3Forms -->
+  <g filter="url(#cardShadow)">
+    <rect x="618" y="608" width="265" height="114" rx="14" fill="#0b1f36" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <!-- Envelope/Form Vector Icon -->
+    <rect x="636" y="624" width="40" height="40" rx="10" fill="#0f2f2b" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <rect x="645" y="635" width="22" height="18" rx="3" fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
+    <path d="M646 637 L656 645 L666 637" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="688" y="641" fill="#ffffff" font-size="15" font-weight="800">Web3Forms</text>
+    <text x="688" y="659" fill="#5eead4" font-size="12">Direct RFQ Email Delivery</text>
+    <text x="636" y="688" fill="#cbd5e1" font-size="11.5">General Enquiries &amp; AI BOM RFQs</text>
+    <text x="636" y="706" fill="#cbd5e1" font-size="11.5">Calculator Quick Spec Quotes</text>
+  </g>
+
+  <!-- Google Maps & Search Console -->
+  <g filter="url(#cardShadow)">
+    <rect x="905" y="608" width="251" height="114" rx="14" fill="#0b1f36" stroke="#34d399" stroke-opacity="0.45"/>
+    <!-- Google Maps Pin Vector Icon -->
+    <rect x="923" y="624" width="40" height="40" rx="10" fill="#0f2933" stroke="#34d399" stroke-opacity="0.45"/>
+    <path d="M943 631 C937.5 631 933 635.3 933 640.8 C933 648 943 657 943 657 C943 657 953 648 953 640.8 C953 635.3 948.5 631 943 631 Z" fill="#34A853"/>
+    <circle cx="943" cy="640.5" r="3.6" fill="#ffffff"/>
+    <text x="975" y="641" fill="#ffffff" font-size="14.5" font-weight="800">Google Maps &amp; SEO</text>
+    <text x="975" y="659" fill="#6ee7b7" font-size="12">Search Console &amp; Maps</text>
+    <text x="923" y="688" fill="#cbd5e1" font-size="11.5">Korattur, Chennai (600 080) Pin</text>
+    <text x="923" y="706" fill="#cbd5e1" font-size="11.5">LocalBusiness JSON-LD · Sitemap</text>
+  </g>
+
+  <!-- ==================== CONNECTING ARROWS ==================== -->
+  <!-- Visitor -> Vercel SPA -->
+  <path d="M178 180 L178 216" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="188" y="203" fill="#99f6e4" font-size="11" font-weight="600">HTTPS</text>
+
+  <!-- Owner -> Sanity Studio -->
+  <path d="M1021 180 L1021 216" fill="none" stroke="#f87171" stroke-width="2" marker-end="url(#arrowCoral)"/>
+  <text x="1031" y="203" fill="#fca5a5" font-size="11" font-weight="600">Publish Content</text>
+
+  <!-- SPA -> Serverless Functions -->
+  <path d="M384 405 L406 405" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- SPA / ChatAPI -> Sanity Dataset (GROQ) -->
+  <path d="M754 400 L792 400" fill="none" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="773" y="392" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">GROQ</text>
+
+  <!-- Sanity Webhook -> /api/webhooks/sanity -->
+  <path d="M814 507 L720 507" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowCoral)"/>
+  <text x="767" y="523" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">Webhook</text>
+
+  <!-- Serverless -> Gemini -->
+  <path d="M470 548 L470 578 L176 578 L176 606" fill="none" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="290" y="572" fill="#93c5fd" font-size="11" font-weight="600">/api/chat &amp; /api/parse-bom</text>
+
+  <!-- Serverless -> Resend -->
+  <path d="M535 548 L535 578 L464 578 L464 606" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="546" y="572" fill="#99f6e4" font-size="11" font-weight="600">Subscribe &amp; Batch Alerts</text>
+
+  <!-- SPA -> Web3Forms -->
+  <path d="M224 548 L224 592 L750 592 L750 606" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowTeal)"/>
+  <text x="690" y="586" fill="#5eead4" font-size="11" font-weight="600">RFQ Submissions</text>
+
+  <!-- SPA -> Google Maps -->
+  <path d="M975 548 L975 606" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.7" marker-end="url(#arrowBlue)"/>
+  <text x="985" y="582" fill="#94a3b8" font-size="10.5">Sitemap / Embeds</text>
+</svg>

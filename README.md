@@ -15,57 +15,7 @@ Production web application, headless CMS, and serverless AI/automation platform 
 
 ## System Architecture
 
-```mermaid
-flowchart TB
-    User["👤 Visitor / Industrial Buyer (Browser)"]
-    Owner["🧑‍💼 SDA Admin / Owner"]
-
-    subgraph Vercel["▲ Vercel Project: sda-front-end1 (https://sdrives.co.in)"]
-        Firewall["🛡️ Vercel Firewall & 📊 Analytics"]
-        SPA["⚛️ React 18 + ⚡ Vite 5 SPA (sda-frontend/src)"]
-        subgraph API["⚙️ Vercel Serverless Functions (sda-frontend/api)"]
-            Guard["🔒 Shared Security Guard (_guard.js: Origin, IP Rate Limit)"]
-            ChatAPI["💬 POST /api/chat"]
-            BomAPI["📋 POST /api/parse-bom"]
-            SubAPI["📬 POST /api/subscribe"]
-            HookAPI["🔔 POST /api/webhooks/sanity"]
-        end
-    end
-
-    subgraph Sanity["🟥 Sanity CMS (Project: lyp82evs)"]
-        Studio["✍️ Sanity Studio (https://sdrives.sanity.studio)"]
-        Dataset["🗄️ Production Dataset & 🖼️ Asset CDN (Blogs, Products, Brands, Panels, Hero, Certificates, PDFs)"]
-        Webhook["⚡ Sanity Webhook (on Create: post / product)"]
-    end
-
-    Gemini["✨ Google Gemini API (gemini-3.5-flash-lite)"]
-    Resend["📧 Resend (Contacts Audience & Batch Email)"]
-    Web3Forms["📨 Web3Forms (Contact, AI BOM & Calculator RFQs)"]
-    Maps["📍 Google Maps Embed & 🔍 Search Console"]
-
-    User --> Firewall --> SPA
-    SPA -- "GROQ Read Queries" --> Dataset
-    SPA -- "Chat + History" --> ChatAPI
-    SPA -- "Messy BOM Text" --> BomAPI
-    SPA -- "Newsletter Email" --> SubAPI
-    SPA -- "Enquiries & RFQs" --> Web3Forms
-    SPA -- "Map & SEO" --> Maps
-
-    ChatAPI --> Guard
-    BomAPI --> Guard
-    SubAPI --> Guard
-
-    ChatAPI -- "Live Catalogue Context" --> Dataset
-    ChatAPI -- "SDA Assistant Replies" --> Gemini
-    BomAPI -- "Structured JSON Extraction" --> Gemini
-    SubAPI -- "Add Contact" --> Resend
-
-    Owner -- "Publish / Edit Content" --> Studio --> Dataset
-    Dataset --> Webhook -- "x-sanity-webhook-secret" --> HookAPI
-    HookAPI -- "Fetch Contacts & Send Batch Alert" --> Resend
-    Resend -- "New Blog / Product Emails" --> User
-    Web3Forms -- "RFQ Emails" --> Owner
-```
+![Smart Drives Automation System Architecture](./docs/architecture.svg)
 
 ---
 
