@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 import { fetchCatalogByCategory, urlFor } from './sanityClient';
+import PartnerCertificateSection from './PartnerCertificateSection';
 
 const CHENNAI_HUBS = [
   'Korattur',
@@ -273,6 +274,8 @@ export default function BrandLandingPage({ pageKey }) {
             </div>
           </section>
         )}
+
+        {pageKey === 'nvent' && <PartnerCertificateSection compact />}
 
         <section className="seo-section">
           <p className="catalog-eyebrow">LOCAL COVERAGE</p>

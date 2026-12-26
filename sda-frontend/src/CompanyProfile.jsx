@@ -1,5 +1,6 @@
 import pdf from './assets/company_profile.pdf';
 import { Footer } from './Footer';
+import PartnerCertificateSection from './PartnerCertificateSection';
 
 function CompanyProfile() {
   return (
@@ -19,6 +20,7 @@ function CompanyProfile() {
           <iframe src={pdf} title="Smart Drives Automation Company Profile" width="100%" height="100%"></iframe>
         </div>
       </div>
+      <PartnerCertificateSection />
       <hr />
       <Footer />
     </>

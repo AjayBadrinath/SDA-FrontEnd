@@ -5,6 +5,7 @@ import nvent3 from './assets/enclosure/nvent3.jpg'
 import nvent4 from './assets/enclosure/nvent4.jpg'
 import { Footer } from './Footer';
 import nvent from './assets/nvent.png';
+import PartnerCertificateSection from './PartnerCertificateSection';
  function Panel() {
   const products = [
     { image: nvent1, name: 'Wall-Mount Enclosures', description: 'Protective industrial enclosures for dependable installations.' },
@@ -18,6 +19,7 @@ import nvent from './assets/nvent.png';
   return (
     <>
       <ProductCatalog category="enclosures" title="Enclosures" description="Industrial enclosure systems built to protect your equipment and operations." products={products} brands={brands} />
+      <PartnerCertificateSection />
       <Footer />
     </>
   )

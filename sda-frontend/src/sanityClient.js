@@ -101,3 +101,17 @@ export async function fetchHeroSlides() {
     }`
   );
 }
+
+export async function fetchCertificates() {
+  return sanityClient.fetch(
+    `*[_type == "certificate"] | order(order asc, _createdAt asc) {
+      _id,
+      title,
+      issuer,
+      validity,
+      region,
+      image,
+      "pdfUrl": pdfFile.asset->url
+    }`
+  );
+}

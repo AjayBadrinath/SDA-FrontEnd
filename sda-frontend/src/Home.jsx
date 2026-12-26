@@ -6,6 +6,7 @@ import { Footer } from './Footer';
 import MainMarquee from './MainMarquee';
 import { SectionContext } from './SectionContext';
 import { fetchBlogPosts, urlFor } from './sanityClient';
+import PartnerCertificateSection from './PartnerCertificateSection';
 
 const INDUSTRIES = [
   {
@@ -100,6 +101,8 @@ export default function Home() {
             </div>
           </section>
         </div>
+
+        <PartnerCertificateSection showCatalogueLink />
 
         <section className="home-band" aria-labelledby="industries-heading">
           <div className="home-band-header">
