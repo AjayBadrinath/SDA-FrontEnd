@@ -26,8 +26,52 @@ function setCors(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 }
 
-async function generateWithHuggingFace({ token, prompt, width, height }) {
-  const model = process.env.HF_IMAGE_MODEL || 'black-forest-labs/FLUX.1-schnell';
+async function generateWithHfOpenAiProvider({ token, provider, model, prompt, width, height }) {
+  const response = await fetch(
+    `https://router.huggingface.co/${provider}/v1/images/generations`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model,
+        prompt,
+        width,
+        height,
+        response_format: 'b64_json',
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    let message = `${provider} error (${response.status})`;
+    try {
+      const errData = await response.json();
+      message = errData?.error?.message || errData?.error || message;
+    } catch {
+      // ignore
+    }
+    throw new Error(message);
+  }
+
+  const data = await response.json();
+  const item = data?.data?.[0];
+  if (item?.b64_json) {
+    return { imageBase64: item.b64_json, mimeType: 'image/jpeg', provider: `hf-${provider}` };
+  }
+  if (item?.url) {
+    const imgRes = await fetch(item.url);
+    if (!imgRes.ok) throw new Error('Could not fetch generated image URL.');
+    const contentType = imgRes.headers.get('content-type') || 'image/jpeg';
+    const buf = Buffer.from(await imgRes.arrayBuffer());
+    return { imageBase64: buf.toString('base64'), mimeType: contentType.split(';')[0], provider: `hf-${provider}` };
+  }
+  throw new Error(`${provider} did not return image data.`);
+}
+
+async function generateWithHfInference({ token, model, prompt, width, height }) {
   const response = await fetch(
     `https://router.huggingface.co/hf-inference/models/${model}`,
     {
@@ -39,30 +83,25 @@ async function generateWithHuggingFace({ token, prompt, width, height }) {
       },
       body: JSON.stringify({
         inputs: prompt,
-        parameters: {
-          width,
-          height,
-          num_inference_steps: 4,
-        },
+        parameters: { width, height },
       }),
     }
   );
 
   if (!response.ok) {
-    let message = `Hugging Face error (${response.status})`;
+    let message = `hf-inference error (${response.status})`;
     try {
       const errData = await response.json();
       message = errData?.error?.message || errData?.error || message;
     } catch {
-      // ignore non-JSON error body
+      // ignore
     }
     throw new Error(message);
   }
 
   const contentType = response.headers.get('content-type') || 'image/jpeg';
-  const arrayBuffer = await response.arrayBuffer();
-  const base64 = Buffer.from(arrayBuffer).toString('base64');
-  return { imageBase64: base64, mimeType: contentType.split(';')[0], provider: 'huggingface' };
+  const buf = Buffer.from(await response.arrayBuffer());
+  return { imageBase64: buf.toString('base64'), mimeType: contentType.split(';')[0], provider: 'hf-inference' };
 }
 
 async function generateWithPollinations({ prompt, width, height }) {
@@ -73,9 +112,8 @@ async function generateWithPollinations({ prompt, width, height }) {
     throw new Error(`Pollinations error (${response.status})`);
   }
   const contentType = response.headers.get('content-type') || 'image/jpeg';
-  const arrayBuffer = await response.arrayBuffer();
-  const base64 = Buffer.from(arrayBuffer).toString('base64');
-  return { imageBase64: base64, mimeType: contentType.split(';')[0], provider: 'pollinations' };
+  const buf = Buffer.from(await response.arrayBuffer());
+  return { imageBase64: buf.toString('base64'), mimeType: contentType.split(';')[0], provider: 'pollinations' };
 }
 
 export default async function handler(req, res) {
@@ -119,24 +157,67 @@ export default async function handler(req, res) {
   ].join('. ');
 
   const hfToken = process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY;
+  const errors = [];
+
+  if (hfToken) {
+    const hfAttempts = [
+      () =>
+        generateWithHfOpenAiProvider({
+          token: hfToken,
+          provider: 'nebius',
+          model: 'black-forest-labs/flux-schnell',
+          prompt: fullPrompt,
+          width,
+          height,
+        }),
+      () =>
+        generateWithHfOpenAiProvider({
+          token: hfToken,
+          provider: 'together',
+          model: 'black-forest-labs/FLUX.1-schnell',
+          prompt: fullPrompt,
+          width,
+          height,
+        }),
+      () =>
+        generateWithHfInference({
+          token: hfToken,
+          model: process.env.HF_IMAGE_MODEL || 'black-forest-labs/FLUX.1-dev',
+          prompt: fullPrompt,
+          width,
+          height,
+        }),
+      () =>
+        generateWithHfInference({
+          token: hfToken,
+          model: 'stabilityai/stable-diffusion-xl-base-1.0',
+          prompt: fullPrompt,
+          width,
+          height,
+        }),
+    ];
+
+    for (const attempt of hfAttempts) {
+      try {
+        const result = await attempt();
+        return res.status(200).json({
+          imageBase64: result.imageBase64,
+          mimeType: result.mimeType,
+          provider: result.provider,
+          alt: title ? `Cover visual for ${title}` : visualSubject.slice(0, 120),
+        });
+      } catch (err) {
+        errors.push(err.message);
+      }
+    }
+  }
 
   try {
-    let result;
-    if (hfToken) {
-      result = await generateWithHuggingFace({
-        token: hfToken,
-        prompt: fullPrompt,
-        width,
-        height,
-      });
-    } else {
-      result = await generateWithPollinations({
-        prompt: fullPrompt,
-        width,
-        height,
-      });
-    }
-
+    const result = await generateWithPollinations({
+      prompt: fullPrompt,
+      width,
+      height,
+    });
     return res.status(200).json({
       imageBase64: result.imageBase64,
       mimeType: result.mimeType,
@@ -144,10 +225,9 @@ export default async function handler(req, res) {
       alt: title ? `Cover visual for ${title}` : visualSubject.slice(0, 120),
     });
   } catch (err) {
+    errors.push(err.message);
     return res.status(502).json({
-      error: hfToken
-        ? err.message || 'Hugging Face image generation failed.'
-        : 'Add a free HF_TOKEN in Vercel Environment Variables (from huggingface.co/settings/tokens) for reliable FLUX image generation.',
+      error: `Image generation failed (${errors[0] || 'all providers unavailable'}).`,
     });
   }
 }
