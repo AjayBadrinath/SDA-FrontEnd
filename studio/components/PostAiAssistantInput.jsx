@@ -3,6 +3,7 @@ import { set, useClient, useFormValue } from 'sanity';
 import {
   BLOG_API_URL,
   IMAGE_API_URL,
+  makeKey,
   portableTextToPlainText,
   sectionsToPortableText,
   uploadCoverImageToSanity,
@@ -196,6 +197,32 @@ export function PostAiAssistantInput(props) {
     }
   };
 
+  const handleInsertImageIntoBody = async () => {
+    if (!coverData?.imageBase64) return;
+    setError('');
+    setLoadingAction('insert-image');
+    try {
+      const uploaded = await uploadCoverImageToSanity(client, {
+        imageBase64: coverData.imageBase64,
+        mimeType: coverData.mimeType,
+        filename: String(title || 'article-image').slice(0, 50),
+        alt: coverData.alt || String(title || 'Article illustration'),
+      });
+      const imageBlock = {
+        ...uploaded,
+        _key: makeKey('img', Date.now()),
+        caption: coverData.alt || '',
+      };
+      const currentBlocks = Array.isArray(props.value) ? props.value : [];
+      props.onChange(set([...currentBlocks, imageBlock]));
+      setStatusMsg('Inserted AI image into Article content below — drag it anywhere in your post ✓');
+    } catch (err) {
+      setError(err.message || 'Could not insert image into article.');
+    } finally {
+      setLoadingAction('');
+    }
+  };
+
   const handleCopy = async (key, text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -371,14 +398,22 @@ export function PostAiAssistantInput(props) {
               <div style={{ marginTop: '12px', padding: '12px', borderRadius: '8px', background: '#0b0f17', border: '1px solid #243042' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '12px', fontWeight: 700, color: '#2dd4bf' }}>GENERATED COVER IMAGE (16:9)</span>
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     <button type="button" style={chipBtn} disabled={Boolean(loadingAction)} onClick={handleGenerateCover}>
                       Regenerate
                     </button>
                     <button
                       type="button"
+                      style={chipBtn}
+                      disabled={Boolean(loadingAction)}
+                      onClick={handleInsertImageIntoBody}
+                    >
+                      {loadingAction === 'insert-image' ? 'Inserting…' : 'Insert into Article ↓'}
+                    </button>
+                    <button
+                      type="button"
                       style={primaryBtn}
-                      disabled={loadingAction === 'apply-image'}
+                      disabled={Boolean(loadingAction)}
                       onClick={handleApplyCover}
                     >
                       {loadingAction === 'apply-image' ? 'Uploading…' : 'Set as Cover Image ↑'}
