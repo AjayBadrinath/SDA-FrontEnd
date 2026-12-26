@@ -1,53 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Box,
-  TextField,
-  Button,
-  Typography,
-  Container,
-  Paper,
-  CircularProgress,
-  Snackbar,
-  Alert,
-  IconButton,
-} from '@mui/material';
-import { styled } from '@mui/system';
-import { FaPaperPlane, FaCommentDots, FaTimes, FaWhatsapp } from 'react-icons/fa';
+import { FaBolt, FaCommentDots, FaPaperPlane, FaRedo, FaTimes, FaWhatsapp } from 'react-icons/fa';
 import { BLOG_API_URL } from './blogApi';
 import { getRecaptchaToken } from './recaptcha';
-
-const MessageContainer = styled(Box, {
-  shouldForwardProp: (prop) => prop !== 'isUser',
-})(({ theme, isUser }) => ({
-  display: 'flex',
-  justifyContent: isUser ? 'flex-end' : 'flex-start',
-  marginBottom: theme.spacing(1.25),
-}));
-
-const MessageBubble = styled(Paper, {
-  shouldForwardProp: (prop) => prop !== 'isUser',
-})(({ theme, isUser }) => ({
-  padding: theme.spacing(1.1, 1.5),
-  maxWidth: '86%',
-  borderRadius: theme.spacing(1.5),
-  backgroundColor: isUser ? '#0f766e' : '#123653',
-  color: '#f8fafc',
-}));
-
-const Timestamp = styled(Typography)(({ theme }) => ({
-  fontSize: '0.7rem',
-  color: '#94a3b8',
-  marginTop: theme.spacing(0.5),
-  display: 'block',
-}));
-
-const TypingIndicator = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  padding: theme.spacing(1),
-  color: '#b8cce0',
-}));
 
 const WELCOME_MESSAGE = {
   id: 'welcome',
@@ -84,12 +39,7 @@ function renderInlineFormatted(text, keyPrefix, onNavigate) {
             key={`${keyPrefix}-link-${idx++}`}
             to={href}
             onClick={onNavigate}
-            style={{
-              color: '#5eead4',
-              fontWeight: 700,
-              textDecoration: 'underline',
-              textUnderlineOffset: '2px',
-            }}
+            className="sda-chat-link"
           >
             {label}
           </Link>
@@ -101,12 +51,7 @@ function renderInlineFormatted(text, keyPrefix, onNavigate) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              color: '#5eead4',
-              fontWeight: 700,
-              textDecoration: 'underline',
-              textUnderlineOffset: '2px',
-            }}
+            className="sda-chat-link"
           >
             {label} ↗
           </a>
@@ -127,13 +72,13 @@ function renderInlineFormatted(text, keyPrefix, onNavigate) {
 function FormattedMessage({ text, onNavigate }) {
   const lines = String(text || '').split('\n');
   return (
-    <Box sx={{ fontSize: '0.875rem', lineHeight: 1.55, wordBreak: 'break-word' }}>
+    <div className="sda-chat-text">
       {lines.map((line, i) => (
-        <Box key={i} sx={{ minHeight: line.trim() === '' ? '0.5rem' : 'auto' }}>
+        <div key={i} className={line.trim() === '' ? 'sda-chat-spacer' : undefined}>
           {renderInlineFormatted(line, `l${i}`, onNavigate)}
-        </Box>
+        </div>
       ))}
-    </Box>
+    </div>
   );
 }
 
@@ -141,14 +86,21 @@ const ChatBot = () => {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER;
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 120);
+    }
+  }, [isOpen]);
 
   const sendText = async (rawText) => {
     const trimmed = rawText.trim();
@@ -166,8 +118,9 @@ const ChatBot = () => {
       .slice(-6)
       .map((m) => ({ text: m.text, isUser: m.isUser }));
 
-    setMessages((prevMessages) => [...prevMessages, newMessage]);
+    setMessages((prev) => [...prev, newMessage]);
     setInputMessage('');
+    setError('');
 
     try {
       setIsTyping(true);
@@ -181,8 +134,8 @@ const ChatBot = () => {
       if (!res.ok || !data.response) {
         throw new Error(data.error || 'Unable to get a response.');
       }
-      setMessages((prevMessages) => [
-        ...prevMessages,
+      setMessages((prev) => [
+        ...prev,
         {
           id: Date.now() + 1,
           text: data.response,
@@ -197,13 +150,14 @@ const ChatBot = () => {
     }
   };
 
-  const handleSendMessage = () => sendText(inputMessage);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    sendText(inputMessage);
+  };
 
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      handleSendMessage();
-    }
+  const handleReset = () => {
+    setMessages([{ ...WELCOME_MESSAGE, timestamp: new Date().toISOString() }]);
+    setError('');
   };
 
   const handleNavigateFromChat = () => {
@@ -213,192 +167,142 @@ const ChatBot = () => {
   };
 
   return (
-    <div>
+    <div className="sda-chat-root">
       {!isOpen && (
-        <Box
-          sx={{
-            position: 'fixed',
-            bottom: { xs: 14, sm: 22 },
-            right: { xs: 14, sm: 22 },
-            zIndex: 1500,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 1.25,
-            alignItems: 'center',
-          }}
-        >
+        <div className="sda-chat-launchers">
           {whatsappNumber && (
-            <IconButton
-              component="a"
+            <a
               href={`https://wa.me/${whatsappNumber.replace(/[^\d]/g, '')}?text=${encodeURIComponent('Hello Smart Drives Automation, I would like to enquire about your products.')}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              sx={{
-                bgcolor: '#16a34a',
-                color: '#ffffff',
-                width: 50,
-                height: 50,
-                boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
-                '&:hover': { bgcolor: '#15803d' },
-              }}
+              className="sda-chat-wa-btn"
             >
-              <FaWhatsapp size={26} />
-            </IconButton>
+              <FaWhatsapp size={24} />
+            </a>
           )}
-          <IconButton
+          <button
+            type="button"
+            className="sda-chat-fab"
             aria-label="Open SDA Assistant"
-            sx={{
-              bgcolor: '#0f766e',
-              color: '#ffffff',
-              width: 54,
-              height: 54,
-              boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
-              '&:hover': { bgcolor: '#0d9488' },
-            }}
             onClick={() => setIsOpen(true)}
           >
-            <FaCommentDots size={24} />
-          </IconButton>
-        </Box>
+            <span className="sda-chat-fab-dot" aria-hidden="true" />
+            <FaCommentDots size={20} />
+            <span className="sda-chat-fab-label">Ask SDA AI</span>
+          </button>
+        </div>
       )}
+
       {isOpen && (
-        <Container
-          maxWidth="sm"
-          sx={{
-            position: 'fixed',
-            bottom: { xs: 12, sm: 20 },
-            right: { xs: 12, sm: 20 },
-            width: { xs: 'calc(100vw - 24px)', sm: '390px' },
-            height: { xs: 'min(76svh, 500px)', sm: '490px' },
-            p: 0,
-            boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-            borderRadius: 2.5,
-            overflow: 'hidden',
-            border: '1px solid rgba(125, 211, 252, 0.28)',
-            zIndex: 1500,
-          }}
-        >
-          <Box
-            sx={{
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              bgcolor: '#061525',
-            }}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                px: 2,
-                py: 1.25,
-                bgcolor: '#0a243b',
-                borderBottom: '1px solid rgba(125, 211, 252, 0.2)',
-              }}
-            >
-              <Box>
-                <Typography variant="subtitle1" sx={{ color: '#f8fafc', fontWeight: 700, lineHeight: 1.2 }}>
-                  SDA Assistant
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#2dd4bf' }}>
-                  Smart Drives Automation · Live Site Guide
-                </Typography>
-              </Box>
-              <IconButton
+        <section className="sda-chat-window" aria-label="SDA Assistant">
+          <header className="sda-chat-header">
+            <div className="sda-chat-header-id">
+              <div className="sda-chat-avatar" aria-hidden="true">
+                <FaBolt size={15} />
+              </div>
+              <div>
+                <div className="sda-chat-title-row">
+                  <h2>SDA Assistant</h2>
+                  <span className="sda-chat-online" title="Online" />
+                </div>
+                <p>Live Catalogue &amp; Site Guide</p>
+              </div>
+            </div>
+            <div className="sda-chat-header-actions">
+              <button
+                type="button"
+                className="sda-chat-icon-btn"
+                title="Reset conversation"
+                aria-label="Reset conversation"
+                onClick={handleReset}
+              >
+                <FaRedo size={12} />
+              </button>
+              <button
+                type="button"
+                className="sda-chat-icon-btn"
+                title="Close chat"
                 aria-label="Close chat"
-                sx={{ color: '#b8cce0' }}
                 onClick={() => setIsOpen(false)}
               >
-                <FaTimes size={16} />
-              </IconButton>
-            </Box>
-            <Box sx={{ flex: 1, overflowY: 'auto', p: { xs: 1.5, sm: 2 } }}>
-              {messages.map((message) => (
-                <MessageContainer key={message.id} isUser={message.isUser}>
-                  <MessageBubble isUser={message.isUser}>
-                    <FormattedMessage text={message.text} onNavigate={handleNavigateFromChat} />
-                    <Timestamp variant="caption">
-                      {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </Timestamp>
-                  </MessageBubble>
-                </MessageContainer>
-              ))}
-              {messages.length === 1 && !isTyping && (
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: 1 }}>
-                  {QUICK_PROMPTS.map((q) => (
-                    <button
-                      key={q}
-                      type="button"
-                      onClick={() => sendText(q)}
-                      style={{
-                        padding: '0.35rem 0.7rem',
-                        borderRadius: '9999px',
-                        border: '1px solid rgba(45, 212, 191, 0.45)',
-                        background: 'rgba(15, 118, 110, 0.2)',
-                        color: '#99f6e4',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {q}
-                    </button>
-                  ))}
-                </Box>
-              )}
-              {isTyping && (
-                <TypingIndicator>
-                  <CircularProgress size={16} sx={{ mr: 1, color: '#2dd4bf' }} />
-                  <Typography variant="body2">SDA Assistant is typing…</Typography>
-                </TypingIndicator>
-              )}
-              <div ref={messagesEndRef} />
-            </Box>
-            <Box
-              component="form"
-              sx={{
-                p: { xs: 1, sm: 1.5 },
-                backgroundColor: '#0a243b',
-                borderTop: '1px solid rgba(125, 211, 252, 0.2)',
-              }}
-              onSubmit={(e) => e.preventDefault()}
+                <FaTimes size={15} />
+              </button>
+            </div>
+          </header>
+
+          <div className="sda-chat-body">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`sda-chat-row ${message.isUser ? 'is-user' : 'is-bot'}`}
+              >
+                <div className={`sda-chat-bubble ${message.isUser ? 'is-user' : 'is-bot'}`}>
+                  <FormattedMessage text={message.text} onNavigate={handleNavigateFromChat} />
+                  <time className="sda-chat-time">
+                    {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </time>
+                </div>
+              </div>
+            ))}
+
+            {messages.length === 1 && !isTyping && (
+              <div className="sda-chat-prompts">
+                {QUICK_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    className="sda-chat-prompt-chip"
+                    onClick={() => sendText(prompt)}
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {isTyping && (
+              <div className="sda-chat-row is-bot">
+                <div className="sda-chat-bubble is-bot sda-chat-typing" aria-label="SDA Assistant is typing">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            )}
+
+            {error && (
+              <div className="sda-chat-error" role="alert">
+                <span>{error}</span>
+                <button type="button" onClick={() => setError('')} aria-label="Dismiss error">
+                  ×
+                </button>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <form className="sda-chat-footer" onSubmit={handleSubmit}>
+            <input
+              ref={inputRef}
+              type="text"
+              className="sda-chat-input"
+              placeholder="Ask about products, brands, or pages…"
+              value={inputMessage}
+              onChange={(e) => setInputMessage(e.target.value)}
+              maxLength={500}
+              disabled={isTyping}
+            />
+            <button
+              type="submit"
+              className="sda-chat-send"
+              aria-label="Send message"
+              disabled={!inputMessage.trim() || isTyping}
             >
-              <TextField
-                fullWidth
-                variant="outlined"
-                placeholder="Ask about products, brands, or pages…"
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyDown={handleKeyDown}
-                inputProps={{ maxLength: 500 }}
-                InputProps={{
-                  endAdornment: (
-                    <Button
-                      color="primary"
-                      onClick={handleSendMessage}
-                      disabled={!inputMessage.trim() || isTyping}
-                      sx={{ minWidth: 42, height: 36, px: 1.5 }}
-                    >
-                      <FaPaperPlane />
-                    </Button>
-                  ),
-                }}
-              />
-            </Box>
-          </Box>
-          <Snackbar
-            open={!!error}
-            autoHideDuration={6000}
-            onClose={() => setError(null)}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-          >
-            <Alert onClose={() => setError(null)} severity="error" sx={{ width: '100%' }}>
-              {error}
-            </Alert>
-          </Snackbar>
-        </Container>
+              <FaPaperPlane size={14} />
+            </button>
+          </form>
+        </section>
       )}
     </div>
   );
