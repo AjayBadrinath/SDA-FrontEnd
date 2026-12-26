@@ -109,6 +109,9 @@ export default function NavBar() {
           <Link to="/blogs" className={isActive('/blogs')} onClick={closeAll}>
             Blogs
           </Link>
+          <Link to="/tools" className={isActive('/tools')} onClick={closeAll}>
+            Tools
+          </Link>
           <NavDropdown
             label="Products"
             items={PRODUCT_ITEMS}

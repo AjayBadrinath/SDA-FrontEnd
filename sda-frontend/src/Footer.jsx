@@ -24,6 +24,7 @@ const LINKS = [
     title: 'Company',
     items: [
       { name: 'Company Profile', url: '/companyprofile' },
+      { name: 'Engineering Tools', url: '/tools' },
       { name: 'Blogs & Insights', url: '/blogs' },
       { name: 'Contact Us', url: '/contact-us' },
     ],
