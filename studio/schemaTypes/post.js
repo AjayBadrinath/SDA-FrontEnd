@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { PostAiAssistantInput } from '../components/PostAiAssistantInput';
 
 export const post = defineType({
   name: 'post',
@@ -59,6 +60,9 @@ export const post = defineType({
       name: 'body',
       title: 'Article content',
       type: 'array',
+      components: {
+        input: PostAiAssistantInput,
+      },
       of: [
         { type: 'block' },
         {

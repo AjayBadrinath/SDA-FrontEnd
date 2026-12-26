@@ -1,49 +1,11 @@
 import React, { useState } from 'react';
 import { useClient } from 'sanity';
-
-const API_URL = 'https://sdrives.co.in/api/generate-blog';
-
-function makeKey(prefix, index) {
-  return `${prefix}-${index}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-function sectionsToPortableText(sections) {
-  const blocks = [];
-  (sections || []).forEach((section, sIdx) => {
-    if (section.heading && String(section.heading).trim()) {
-      blocks.push({
-        _type: 'block',
-        _key: makeKey('h', sIdx),
-        style: 'h2',
-        markDefs: [],
-        children: [{ _type: 'span', _key: makeKey('hs', sIdx), text: String(section.heading).trim(), marks: [] }],
-      });
-    }
-    (section.paragraphs || []).forEach((para, pIdx) => {
-      if (!String(para || '').trim()) return;
-      blocks.push({
-        _type: 'block',
-        _key: makeKey(`p${sIdx}`, pIdx),
-        style: 'normal',
-        markDefs: [],
-        children: [{ _type: 'span', _key: makeKey(`ps${sIdx}`, pIdx), text: String(para).trim(), marks: [] }],
-      });
-    });
-    (section.bullets || []).forEach((bullet, bIdx) => {
-      if (!String(bullet || '').trim()) return;
-      blocks.push({
-        _type: 'block',
-        _key: makeKey(`b${sIdx}`, bIdx),
-        style: 'normal',
-        listItem: 'bullet',
-        level: 1,
-        markDefs: [],
-        children: [{ _type: 'span', _key: makeKey(`bs${sIdx}`, bIdx), text: String(bullet).trim(), marks: [] }],
-      });
-    });
-  });
-  return blocks;
-}
+import {
+  BLOG_API_URL,
+  IMAGE_API_URL,
+  sectionsToPortableText,
+  uploadCoverImageToSanity,
+} from './aiHelpers';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -103,10 +65,14 @@ export function AiBlogWriterTool() {
 
   const [topic, setTopic] = useState('');
   const [pdfFile, setPdfFile] = useState(null);
+  const [autoImage, setAutoImage] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [generatingImg, setGeneratingImg] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState(null);
+  const [imagePrompt, setImagePrompt] = useState('');
+  const [coverImage, setCoverImage] = useState(null);
   const [savedDocId, setSavedDocId] = useState('');
   const [copiedField, setCopiedField] = useState('');
 
@@ -121,10 +87,36 @@ export function AiBlogWriterTool() {
     setPdfFile(file);
   };
 
+  const generateCoverImage = async ({ promptText, titleText, categoryText }) => {
+    setGeneratingImg(true);
+    try {
+      const response = await fetch(IMAGE_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: promptText,
+          title: titleText,
+          category: categoryText,
+          aspectRatio: '16:9',
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to generate cover image.');
+      }
+      setCoverImage(data);
+    } catch (err) {
+      setError(err.message || 'Cover image generation failed.');
+    } finally {
+      setGeneratingImg(false);
+    }
+  };
+
   const handleGenerate = async (event) => {
     event.preventDefault();
     setError('');
     setSavedDocId('');
+    setCoverImage(null);
 
     if (!topic.trim() && !pdfFile) {
       setError('Enter a blog topic/notes or upload a vendor PDF brochure first.');
@@ -138,10 +130,11 @@ export function AiBlogWriterTool() {
         pdfBase64 = await fileToBase64(pdfFile);
       }
 
-      const response = await fetch(API_URL, {
+      const response = await fetch(BLOG_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          mode: 'full',
           topic: topic.trim(),
           pdfBase64,
           pdfName: pdfFile?.name || '',
@@ -152,6 +145,16 @@ export function AiBlogWriterTool() {
         throw new Error(data.error || 'Unable to generate blog draft.');
       }
       setDraft(data);
+      const nextImgPrompt = data.imagePrompt || `Modern industrial automation scene illustrating ${data.title}`;
+      setImagePrompt(nextImgPrompt);
+
+      if (autoImage) {
+        await generateCoverImage({
+          promptText: nextImgPrompt,
+          titleText: data.title,
+          categoryText: data.category,
+        });
+      }
     } catch (err) {
       setError(err.message || 'Unable to generate blog draft.');
     } finally {
@@ -165,6 +168,16 @@ export function AiBlogWriterTool() {
     setSaving(true);
     try {
       const baseId = `ai-post-${Date.now()}`;
+      let mainImageField;
+      if (coverImage?.imageBase64) {
+        mainImageField = await uploadCoverImageToSanity(client, {
+          imageBase64: coverImage.imageBase64,
+          mimeType: coverImage.mimeType,
+          filename: draft.slug || baseId,
+          alt: coverImage.alt || draft.title,
+        });
+      }
+
       const doc = {
         _id: `drafts.${baseId}`,
         _type: 'post',
@@ -173,6 +186,7 @@ export function AiBlogWriterTool() {
         category: draft.category || 'Insights',
         excerpt: draft.excerpt || '',
         publishedAt: new Date().toISOString(),
+        ...(mainImageField ? { mainImage: mainImageField } : {}),
         body: sectionsToPortableText(draft.sections),
       };
       await client.create(doc);
@@ -195,17 +209,17 @@ export function AiBlogWriterTool() {
   };
 
   return (
-    <div style={{ maxWidth: '920px', margin: '0 auto', padding: '28px 20px 60px', color: '#e2e8f0' }}>
+    <div style={{ maxWidth: '960px', margin: '0 auto', padding: '28px 20px 60px', color: '#e2e8f0' }}>
       <div style={{ marginBottom: '20px' }}>
         <div style={{ color: '#2dd4bf', fontSize: '12px', fontWeight: 800, letterSpacing: '0.1em' }}>
-          SDA CONTENT AGENT · GEMINI AI
+          SDA CONTENT AGENT · GEMINI AI + IMAGE STUDIO
         </div>
         <h1 style={{ margin: '6px 0 6px', fontSize: '26px', color: '#ffffff' }}>
-          AI Blog, LinkedIn &amp; Brochure Writer
+          AI Blog, Cover Image &amp; LinkedIn Writer
         </h1>
         <p style={{ margin: 0, color: '#94a3b8', fontSize: '14px', lineHeight: 1.55 }}>
           Type a topic or upload a vendor product PDF (nVent, Schneider, Siemens, ABB, Rockwell, Mitsubishi). AI drafts
-          a structured Sanity Blog Post + LinkedIn post + WhatsApp broadcast ready to publish.
+          a structured Sanity Blog Post, generates a 16:9 cover image, and prepares your LinkedIn + WhatsApp posts.
         </p>
       </div>
 
@@ -232,22 +246,33 @@ export function AiBlogWriterTool() {
           }}
         />
 
-        <div style={{ marginTop: '14px' }}>
-          <label htmlFor="ai-blog-pdf" style={labelStyle}>
-            2. Optional: Attach Vendor Brochure PDF (under 3 MB)
+        <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <label htmlFor="ai-blog-pdf" style={labelStyle}>
+              2. Optional: Attach Vendor Brochure PDF (under 3 MB)
+            </label>
+            <input
+              id="ai-blog-pdf"
+              type="file"
+              accept="application/pdf"
+              onChange={handleFileChange}
+              style={{ color: '#cbd5e1', fontSize: '13px' }}
+            />
+            {pdfFile && (
+              <div style={{ marginTop: '6px', fontSize: '12px', color: '#5eead4' }}>
+                Attached: {pdfFile.name} ({Math.round(pdfFile.size / 1024)} KB)
+              </div>
+            )}
+          </div>
+
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#cbd5e1', cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={autoImage}
+              onChange={(e) => setAutoImage(e.target.checked)}
+            />
+            Auto-generate 16:9 Cover Image
           </label>
-          <input
-            id="ai-blog-pdf"
-            type="file"
-            accept="application/pdf"
-            onChange={handleFileChange}
-            style={{ color: '#cbd5e1', fontSize: '13px' }}
-          />
-          {pdfFile && (
-            <div style={{ marginTop: '6px', fontSize: '12px', color: '#5eead4' }}>
-              Attached: {pdfFile.name} ({Math.round(pdfFile.size / 1024)} KB)
-            </div>
-          )}
         </div>
 
         {error && (
@@ -257,8 +282,12 @@ export function AiBlogWriterTool() {
         )}
 
         <div style={{ marginTop: '16px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          <button type="submit" style={{ ...btnPrimary, opacity: generating ? 0.7 : 1 }} disabled={generating}>
-            {generating ? 'Generating Draft with Gemini…' : 'Generate Blog + LinkedIn Draft ✨'}
+          <button type="submit" style={{ ...btnPrimary, opacity: generating || generatingImg ? 0.7 : 1 }} disabled={generating || generatingImg}>
+            {generating
+              ? 'Drafting Article with Gemini…'
+              : generatingImg
+              ? 'Generating Cover Image…'
+              : 'Generate Blog + Cover Image ✨'}
           </button>
           <button
             type="button"
@@ -278,6 +307,65 @@ export function AiBlogWriterTool() {
       {draft && (
         <>
           <div style={cardStyle}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+              <span style={{ ...labelStyle, marginBottom: 0 }}>AI Cover Image (16:9)</span>
+              <button
+                type="button"
+                style={{ ...btnSecondary, opacity: generatingImg ? 0.7 : 1 }}
+                disabled={generatingImg}
+                onClick={() =>
+                  generateCoverImage({
+                    promptText: imagePrompt,
+                    titleText: draft.title,
+                    categoryText: draft.category,
+                  })
+                }
+              >
+                {generatingImg ? 'Generating Image…' : coverImage ? 'Regenerate Cover Image' : 'Generate Cover Image'}
+              </button>
+            </div>
+
+            <input
+              type="text"
+              value={imagePrompt}
+              onChange={(e) => setImagePrompt(e.target.value)}
+              placeholder="Describe the cover visual..."
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '8px',
+                border: '1px solid #334155',
+                background: '#0b0e14',
+                color: '#f8fafc',
+                fontSize: '13px',
+                marginBottom: '12px',
+                boxSizing: 'border-box',
+              }}
+            />
+
+            {coverImage?.imageBase64 ? (
+              <img
+                src={`data:${coverImage.mimeType || 'image/png'};base64,${coverImage.imageBase64}`}
+                alt={coverImage.alt || draft.title}
+                style={{
+                  width: '100%',
+                  maxHeight: '360px',
+                  objectFit: 'cover',
+                  borderRadius: '10px',
+                  border: '1px solid #2a303c',
+                  display: 'block',
+                }}
+              />
+            ) : (
+              <div style={{ padding: '24px', textAlign: 'center', borderRadius: '10px', border: '1px dashed #334155', color: '#64748b', fontSize: '13px' }}>
+                {generatingImg
+                  ? 'Creating a custom industrial cover image with Gemini…'
+                  : 'Click "Generate Cover Image" above to create a 16:9 cover image (will be uploaded automatically with your draft).'}
+              </div>
+            )}
+          </div>
+
+          <div style={cardStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
               <div>
                 <div style={{ color: '#2dd4bf', fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em' }}>
@@ -291,20 +379,26 @@ export function AiBlogWriterTool() {
                 disabled={saving || Boolean(savedDocId)}
                 onClick={handleSaveToSanity}
               >
-                {savedDocId ? 'Saved as Draft ✓' : saving ? 'Saving Draft…' : 'Create Draft in Sanity →'}
+                {savedDocId
+                  ? 'Saved as Draft ✓'
+                  : saving
+                  ? coverImage
+                    ? 'Uploading Cover & Saving Draft…'
+                    : 'Saving Draft…'
+                  : 'Create Draft in Sanity →'}
               </button>
             </div>
 
             {savedDocId && (
               <div style={{ marginBottom: '14px', padding: '12px', borderRadius: '8px', background: '#0c2d2a', border: '1px solid #0f766e', color: '#99f6e4', fontSize: '13px' }}>
-                Draft saved! Open <strong>Structure → Blog Post</strong> (or click{' '}
+                Draft saved{coverImage ? ' with Cover Image' : ''}! Open{' '}
                 <a
                   href={`/structure/post;${savedDocId}`}
                   style={{ color: '#5eead4', fontWeight: 700, textDecoration: 'underline' }}
                 >
                   Open Draft in Editor →
-                </a>
-                ) to add a Cover Image and click <strong>Publish</strong> (which will also email your newsletter subscribers).
+                </a>{' '}
+                to refine with the inline AI Writing Coach and click <strong>Publish</strong>.
               </div>
             )}
 
