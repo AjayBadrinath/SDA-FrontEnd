@@ -1,14 +1,26 @@
 import { Footer } from './Footer';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import BomQuoteTab from './BomQuoteTab';
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 export default function ContactUs() {
   const succesfulSubmit = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const requestedProduct = searchParams.get('product') || '';
+  const activeMode = searchParams.get('mode') === 'bom' ? 'bom' : 'standard';
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+  const switchMode = (mode) => {
+    const next = new URLSearchParams(searchParams);
+    if (mode === 'bom') {
+      next.set('mode', 'bom');
+    } else {
+      next.delete('mode');
+    }
+    setSearchParams(next, { replace: true });
+  };
 
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -81,8 +93,8 @@ export default function ContactUs() {
       <div className='contact-page flex flex-col z-0 justify-center'>
         <div className='mt-10'></div>
 
-        <div className="contact-card p-6 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex flex-col items-center">
-          <div className="w-full max-w-lg mb-6 pb-5 border-b border-sky-200/20">
+        <div className={`contact-card ${activeMode === 'bom' ? 'contact-card--wide' : ''} p-6 rounded-2xl shadow-[0_0_30px_aqua] z-0 m-auto mt-10 flex flex-col items-center`}>
+          <div className="w-full mb-6 pb-5 border-b border-sky-200/20">
             <p className="catalog-eyebrow">GET IN TOUCH</p>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">Contact Smart Drives Automation</h1>
             <p className="mt-2 text-sm text-slate-300">
@@ -92,7 +104,30 @@ export default function ContactUs() {
               </a>{' '}
               · Mon – Sat, 9:00 AM – 6:00 PM IST
             </p>
+            <div className="contact-mode-tabs" role="tablist" aria-label="Enquiry type">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeMode === 'standard'}
+                className={activeMode === 'standard' ? 'is-active' : ''}
+                onClick={() => switchMode('standard')}
+              >
+                General Enquiry
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeMode === 'bom'}
+                className={activeMode === 'bom' ? 'is-active' : ''}
+                onClick={() => switchMode('bom')}
+              >
+                AI Paste BOM / Quick RFQ ✨
+              </button>
+            </div>
           </div>
+          {activeMode === 'bom' ? (
+            <BomQuoteTab />
+          ) : (
           <form className="w-full max-w-lg" onSubmit={onSubmit}>
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
             {requestedProduct && (
@@ -167,6 +202,7 @@ export default function ContactUs() {
               <div className="md:w-2/3"></div>
             </div>
           </form>
+          )}
         </div>
 
         <div className="contact-map-card">
