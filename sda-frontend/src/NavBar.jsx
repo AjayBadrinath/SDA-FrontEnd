@@ -38,7 +38,6 @@ function NavDropdown({ label, items, isOpen, onToggle, onSelect, pathname }) {
   );
 }
 
-const ABOUT_ITEMS = [{ label: 'Company Profile', to: '/companyprofile' }];
 const PRODUCT_ITEMS = [
   { label: 'LV Switchgear', to: '/lvswitchgear' },
   { label: 'Enclosures', to: '/enclosures' },
@@ -98,14 +97,9 @@ export default function NavBar() {
         <Link to="/contact-us" className={isActive('/contact-us')} onClick={closeAll}>
           Contact Us
         </Link>
-          <NavDropdown
-            label="About Us"
-            items={ABOUT_ITEMS}
-            isOpen={openDropdown === 'about'}
-            onToggle={() => toggleDropdown('about')}
-            onSelect={closeAll}
-            pathname={pathname}
-          />
+        <Link to="/companyprofile" className={isActive('/companyprofile')} onClick={closeAll}>
+          About Us
+        </Link>
           <Link to="/blogs" className={isActive('/blogs')} onClick={closeAll}>
             Blogs
           </Link>
