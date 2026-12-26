@@ -2,6 +2,138 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+
+function QuickQuoteModal({ specTitle, specDetails, onClose }) {
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const [name, setName] = useState('');
+  const [organization, setOrganization] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [notes, setNotes] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (!accessKey) {
+      setError('Quote form is not configured yet.');
+      return;
+    }
+
+    try {
+      setSending(true);
+      const response = await fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Calculator RFQ: ${specTitle} — Smart Drives Automation`,
+          from_name: 'Smart Drives Automation Website (Engineering Calculator)',
+          name: name.trim(),
+          organization: organization.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          calculated_specification: specDetails,
+          additional_notes: notes.trim() || 'None',
+          botcheck: false,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send quote request right now.');
+      }
+      setSent(true);
+    } catch (err) {
+      setError(err.message || 'Unable to send quote request right now.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="cert-lightbox" role="dialog" aria-modal="true" aria-label="Quick Quote Request" onClick={onClose}>
+      <div className="quick-quote-modal" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="cert-lightbox-close" aria-label="Close" onClick={onClose}>
+          ×
+        </button>
+
+        {sent ? (
+          <div className="quick-quote-success">
+            <p className="catalog-eyebrow">RFQ SENT</p>
+            <h3>Quote request received!</h3>
+            <p>
+              Our team in Korattur, Chennai has received your calculated specification and will get back to you shortly
+              with pricing and availability.
+            </p>
+            <button type="button" className="panel-quote-cta mt-4" onClick={onClose}>
+              Back to Calculators
+            </button>
+          </div>
+        ) : (
+          <>
+            <p className="catalog-eyebrow">INSTANT SPECIFICATION QUOTE</p>
+            <h3>Request a Quote</h3>
+            <div className="quick-quote-spec-box">
+              <small>Auto-filled from calculator</small>
+              <pre>{specDetails}</pre>
+            </div>
+
+            <form className="quick-quote-form" onSubmit={handleSubmit}>
+              <div className="tool-row-2">
+                <div>
+                  <label htmlFor="qq-name">Your Name *</label>
+                  <input id="qq-name" type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
+                </div>
+                <div>
+                  <label htmlFor="qq-org">Company / Organization</label>
+                  <input id="qq-org" type="text" value={organization} onChange={(e) => setOrganization(e.target.value)} placeholder="Company name" />
+                </div>
+              </div>
+              <div className="tool-row-2">
+                <div>
+                  <label htmlFor="qq-phone">Phone Number</label>
+                  <input id="qq-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." />
+                </div>
+                <div>
+                  <label htmlFor="qq-email">E-mail *</label>
+                  <input id="qq-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="qq-notes">Preferred Brand / Quantity / Notes (Optional)</label>
+                <input
+                  id="qq-notes"
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="e.g. Schneider or ABB, Qty 2, required this week"
+                />
+              </div>
+              {error && <p className="text-red-400 text-sm">{error}</p>}
+              <div className="mt-2 flex items-center gap-3">
+                <button type="submit" className="panel-quote-cta" disabled={sending}>
+                  {sending ? 'Sending…' : 'Send Quote Request →'}
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const STANDARD_KW = [0.75, 1.5, 2.2, 3.7, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110];
 const STANDARD_CONTACTORS = [9, 12, 18, 25, 32, 40, 50, 65, 80, 95, 115, 150, 185, 225, 265, 330, 400];
 
@@ -34,7 +166,7 @@ const IP_PRESETS = [
   { label: 'IP66', solid: 6, liquid: 6 },
 ];
 
-function MotorCalculator() {
+function MotorCalculator({ onRequestQuote }) {
   const [phase, setPhase] = useState('3');
   const [unit, setUnit] = useState('kW');
   const [power, setPower] = useState('7.5');
@@ -63,7 +195,16 @@ function MotorCalculator() {
     return { kw, hp, fla, vfdKw, contactorA, overloadMin, overloadMax };
   }, [phase, unit, power, voltage, pf, efficiency]);
 
-  const quoteSummary = `${result.kw.toFixed(2)} kW (${result.hp.toFixed(1)} HP) ${phase}-Phase ${voltage}V Motor (~${result.fla.toFixed(1)}A FLA) — VFD ${result.vfdKw} kW / ${result.contactorA}A Switchgear`;
+  const quoteSummary = `${result.kw.toFixed(2)} kW (${result.hp.toFixed(1)} HP) ${phase}-Phase ${voltage}V Motor`;
+  const quoteDetails = [
+    `Tool: Motor kW/HP → Amps & Sizing Calculator`,
+    `Motor Power: ${result.kw.toFixed(2)} kW (${result.hp.toFixed(1)} HP)`,
+    `Supply: ${phase}-Phase, ${voltage} V | PF: ${pf} | Efficiency: ${efficiency}%`,
+    `Calculated Full Load Current (FLA): ${result.fla.toFixed(1)} A`,
+    `Suggested VFD Frame: ${result.vfdKw} kW`,
+    `Suggested AC-3 Contactor: >= ${result.contactorA} A`,
+    `Suggested Overload Relay Range: ${result.overloadMin} – ${result.overloadMax} A`,
+  ].join('\n');
 
   return (
     <div className="tool-panel">
@@ -179,9 +320,13 @@ function MotorCalculator() {
             Reference estimate only. Always verify final component ratings against motor nameplate FLA and OEM datasheets.
           </p>
           <div className="tool-result-actions">
-            <Link className="panel-quote-cta" to={`/contact-us?product=${encodeURIComponent(quoteSummary)}`}>
+            <button
+              type="button"
+              className="panel-quote-cta"
+              onClick={() => onRequestQuote(quoteSummary, quoteDetails)}
+            >
               Request Quote for This Spec →
-            </Link>
+            </button>
             <Link className="home-band-link" to="/lvswitchgear">
               Browse LV Switchgear →
             </Link>
@@ -192,7 +337,7 @@ function MotorCalculator() {
   );
 }
 
-function IpRatingDecoder() {
+function IpRatingDecoder({ onRequestQuote }) {
   const [solid, setSolid] = useState(6);
   const [liquid, setLiquid] = useState(6);
 
@@ -290,12 +435,23 @@ function IpRatingDecoder() {
             </div>
           </div>
           <div className="tool-result-actions">
-            <Link
+            <button
+              type="button"
               className="panel-quote-cta"
-              to={`/contact-us?product=${encodeURIComponent(`${ipCode} ${recommendation.enclosure}`)}`}
+              onClick={() =>
+                onRequestQuote(
+                  `${ipCode} nVent HOFFMAN Enclosure`,
+                  [
+                    `Tool: IP Rating Decoder (IEC 60529)`,
+                    `Selected Rating: ${ipCode} (${solidInfo.short} / ${liquidInfo.short})`,
+                    `Application: ${recommendation.env}`,
+                    `Recommended Enclosure: ${recommendation.enclosure}`,
+                  ].join('\n')
+                )
+              }
             >
               Quote {ipCode} Enclosure →
-            </Link>
+            </button>
             <Link className="home-band-link" to="/nvent-hoffman-chennai">
               nVent HOFFMAN Enclosures →
             </Link>
@@ -306,7 +462,7 @@ function IpRatingDecoder() {
   );
 }
 
-function EnclosureCoolingCalculator() {
+function EnclosureCoolingCalculator({ onRequestQuote }) {
   const [heightMm, setHeightMm] = useState('1200');
   const [widthMm, setWidthMm] = useState('800');
   const [depthMm, setDepthMm] = useState('400');
@@ -350,7 +506,15 @@ function EnclosureCoolingCalculator() {
     return { area, deltaT, passiveW, netCoolingW, airflowM3h, mode, recommendation };
   }, [heightMm, widthMm, depthMm, mounting, heatWatts, ambientC, internalC]);
 
-  const quoteText = `Enclosure ${heightMm}×${widthMm}×${depthMm} mm Thermal Management (${heatWatts}W load, ${ambientC}°C ambient → ${internalC}°C internal)`;
+  const quoteTitle = `Enclosure ${heightMm}×${widthMm}×${depthMm} mm Thermal Management`;
+  const quoteDetails = [
+    `Tool: Enclosure Cooling & Heat-Load Estimator (IEC 60890)`,
+    `Dimensions (H×W×D): ${heightMm} × ${widthMm} × ${depthMm} mm (${mounting} mounting)`,
+    `Internal Heat Load: ${heatWatts} W | Ambient: ${ambientC}°C | Target Internal: ${internalC}°C`,
+    `Effective Surface Area: ${result.area.toFixed(2)} m² | Passive Dissipation: ${Math.round(result.passiveW)} W`,
+    `Net Active Cooling Required: ${Math.round(result.netCoolingW)} W`,
+    `Recommendation: ${result.recommendation}`,
+  ].join('\n');
 
   return (
     <div className="tool-panel">
@@ -422,9 +586,13 @@ function EnclosureCoolingCalculator() {
             Tip: For VFD panels in Chennai (38–42°C ambient), estimate ~3–4% of VFD kW as heat dissipation (e.g., 10 kW VFD ≈ 350W heat).
           </p>
           <div className="tool-result-actions">
-            <Link className="panel-quote-cta" to={`/contact-us?product=${encodeURIComponent(quoteText)}`}>
+            <button
+              type="button"
+              className="panel-quote-cta"
+              onClick={() => onRequestQuote(quoteTitle, quoteDetails)}
+            >
               Quote Enclosure &amp; Cooling →
-            </Link>
+            </button>
             <Link className="home-band-link" to="/enclosures">
               Browse Enclosures →
             </Link>
@@ -437,6 +605,11 @@ function EnclosureCoolingCalculator() {
 
 export default function EngineeringTools() {
   const [activeTool, setActiveTool] = useState('motor');
+  const [quoteModal, setQuoteModal] = useState(null);
+
+  const openQuoteModal = (specTitle, specDetails) => {
+    setQuoteModal({ specTitle, specDetails });
+  };
 
   useEffect(() => {
     document.title = 'Free Industrial Engineering Calculators (Motor kW to Amps, IP Rating, Cooling) | Smart Drives Automation';
@@ -492,11 +665,18 @@ export default function EngineeringTools() {
             </button>
           </div>
 
-          {activeTool === 'motor' && <MotorCalculator />}
-          {activeTool === 'ip' && <IpRatingDecoder />}
-          {activeTool === 'cooling' && <EnclosureCoolingCalculator />}
+          {activeTool === 'motor' && <MotorCalculator onRequestQuote={openQuoteModal} />}
+          {activeTool === 'ip' && <IpRatingDecoder onRequestQuote={openQuoteModal} />}
+          {activeTool === 'cooling' && <EnclosureCoolingCalculator onRequestQuote={openQuoteModal} />}
         </section>
       </main>
+      {quoteModal && (
+        <QuickQuoteModal
+          specTitle={quoteModal.specTitle}
+          specDetails={quoteModal.specDetails}
+          onClose={() => setQuoteModal(null)}
+        />
+      )}
       <Footer />
     </>
   );
