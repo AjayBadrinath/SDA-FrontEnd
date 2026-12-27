@@ -104,7 +104,10 @@ export function Footer() {
               variant="small"
               className="mb-2 text-center font-normal text-blue-gray-900 md:mb-0"
             >
-              &copy; {currentYear} <Link to="/">Smart Drives Automation</Link>. All Rights Reserved.
+              &copy; {currentYear} <Link to="/">Smart Drives Automation</Link>. All Rights Reserved. ·{' '}
+              <Link to="/privacy-policy" className="underline opacity-80 hover:opacity-100">
+                Privacy Policy
+              </Link>
             </Typography>
             <div className="flex items-center gap-5">
               <a
