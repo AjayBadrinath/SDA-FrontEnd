@@ -57,12 +57,18 @@ export const post = defineType({
       ],
     }),
     defineField({
-      name: 'body',
-      title: 'Article content',
-      type: 'array',
+      name: 'aiCoach',
+      title: 'AI Writing Coach',
+      type: 'string',
+      readOnly: true,
       components: {
         input: PostAiAssistantInput,
       },
+    }),
+    defineField({
+      name: 'body',
+      title: 'Article content',
+      type: 'array',
       of: [
         { type: 'block' },
         {

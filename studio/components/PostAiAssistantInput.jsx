@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { set, useClient, useFormValue } from 'sanity';
+import { useClient, useFormValue } from 'sanity';
 import {
   BLOG_API_URL,
   IMAGE_API_URL,
@@ -40,12 +40,13 @@ const primaryBtn = {
   cursor: 'pointer',
 };
 
-export function PostAiAssistantInput(props) {
+export function PostAiAssistantInput() {
   const client = useClient({ apiVersion: '2024-07-01' });
   const docId = useFormValue(['_id']);
   const title = useFormValue(['title']) || '';
   const category = useFormValue(['category']) || '';
   const excerpt = useFormValue(['excerpt']) || '';
+  const bodyValue = useFormValue(['body']);
 
   const [open, setOpen] = useState(false);
   const [instruction, setInstruction] = useState('');
@@ -66,12 +67,30 @@ export function PostAiAssistantInput(props) {
     return raw.startsWith('drafts.') ? raw : `drafts.${raw}`;
   };
 
-  const appendSectionsToBody = (sections) => {
+  const appendBlocksToDraftBody = async (newBlocks, successMessage) => {
+    if (!newBlocks.length) return;
+    const draftId = getDraftId();
+    if (!draftId) {
+      setError('Type a character in the Title first so Sanity initializes the draft.');
+      return;
+    }
+    setError('');
+    await client.createIfNotExists({ _id: draftId, _type: 'post' });
+    await client.patch(draftId).setIfMissing({ body: [] }).append('body', newBlocks).commit();
+    setStatusMsg(successMessage);
+  };
+
+  const appendSectionsToBody = async (sections) => {
     const newBlocks = sectionsToPortableText(sections);
     if (!newBlocks.length) return;
-    const currentBlocks = Array.isArray(props.value) ? props.value : [];
-    props.onChange(set([...currentBlocks, ...newBlocks]));
-    setStatusMsg('Inserted into Article content below ✓');
+    setLoadingAction('append-body');
+    try {
+      await appendBlocksToDraftBody(newBlocks, 'Inserted into Article content below ✓');
+    } catch (err) {
+      setError(err.message || 'Could not insert into article.');
+    } finally {
+      setLoadingAction('');
+    }
   };
 
   const runAssist = async (action) => {
@@ -79,7 +98,7 @@ export function PostAiAssistantInput(props) {
     setStatusMsg('');
     setLoadingAction(action);
     try {
-      const bodyText = portableTextToPlainText(props.value);
+      const bodyText = portableTextToPlainText(bodyValue);
       const response = await fetch(BLOG_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -213,9 +232,10 @@ export function PostAiAssistantInput(props) {
         _key: makeKey('img', Date.now()),
         caption: coverData.alt || '',
       };
-      const currentBlocks = Array.isArray(props.value) ? props.value : [];
-      props.onChange(set([...currentBlocks, imageBlock]));
-      setStatusMsg('Inserted AI image into Article content below — drag it anywhere in your post ✓');
+      await appendBlocksToDraftBody(
+        [imageBlock],
+        'Inserted AI image into Article content below — drag it anywhere in your post ✓'
+      );
     } catch (err) {
       setError(err.message || 'Could not insert image into article.');
     } finally {
@@ -457,8 +477,6 @@ export function PostAiAssistantInput(props) {
           </div>
         )}
       </div>
-
-      {props.renderDefault(props)}
     </div>
   );
 }
